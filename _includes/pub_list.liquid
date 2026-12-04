@@ -4,28 +4,34 @@
 {%- endcomment -%}
 {%- assign pubs = site.data.publications -%}
 {%- if include.selected -%}
-  {%- assign pubs = pubs | where: "selected", true -%}
+  {%- assign pubs = pubs | where: 'selected', true -%}
 {%- endif -%}
 <div class="talks talks--pub{% if include.selected %} talks--selected{% endif %}">
-  {%- assign last_year = "" -%}
+  {%- assign last_year = '' -%}
   {%- for p in pubs -%}
     {%- unless include.selected -%}
-      {%- assign y = p.year | append: "" -%}
+      {%- assign y = p.year | append: '' -%}
       {%- if y != last_year %}
-  <h2 class="year">{{ y }}</h2>
+        <h2 class="year">{{ y }}</h2>
         {%- assign last_year = y -%}
       {%- endif -%}
     {%- endunless %}
-  <div class="talk">
-    <div class="talk-title">{{ p.title }}</div>
-    <div class="talk-meta">
-      <span class="talk-venue">
-        {{- p.authors | replace: "Junwoo Jung", '<span class="me">Junwoo Jung</span>' -}}
-        {%- if p.venue %} &mdash; <em>{{ p.venue }}</em>, {{ p.year }}{% endif -%}
-        {%- if p.link %} &mdash; <a href="{{ p.link }}">{{ p.link_text }}</a>{% endif -%}
-        {%- if p.status %} &mdash; <span class="pub-status">{{ p.status }}</span>{% endif -%}
-      </span>
+    <div class="talk">
+      <div class="talk-title">{{ p.title }}</div>
+      <div class="talk-meta">
+        <span class="talk-venue">
+          {{- p.authors | replace: 'Junwoo Jung', '<span class="me">Junwoo Jung</span>' -}}
+          {%- if p.venue %}
+            &mdash; <em>{{ p.venue }}</em>, {{ p.year -}}
+          {%- endif -%}
+          {%- if p.link %}
+            &mdash; <a href="{{ p.link }}">{{ p.link_text }}</a>
+          {%- endif -%}
+          {%- if p.status %}
+            &mdash; <span class="pub-status">{{ p.status }}</span>
+          {%- endif -%}
+        </span>
+      </div>
     </div>
-  </div>
   {%- endfor %}
 </div>

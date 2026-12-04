@@ -93,9 +93,7 @@
       "location": "Daejeon, Korea",
       "startDate": "2023-09",
       "endDate": "2024-02",
-      "highlights": [
-        "Built Python lab-monitoring and data-analysis utilities and ran Python-based simulations supporting the group's experiments."
-      ]
+      "highlights": ["Built Python lab-monitoring and data-analysis utilities and ran Python-based simulations supporting the group's experiments."]
     },
     {
       "name": "Quantum Computing Lab (Prof. Jaewook Ahn), KAIST",
