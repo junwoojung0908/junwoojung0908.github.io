@@ -14,8 +14,11 @@
   --font-display: var(--font-sans);
   --font-body: var(--font-sans);
   --font-mono: var(--font-sans);
-  /* Paper and talk titles — publications page, talks list, CV publications */
-  --font-serif: "Times New Roman", Times, serif;
+  /* Paper and talk titles — publications page, talks list, CV publications.
+     Source Serif 4 is a screen serif with a large x-height: it sits next to
+     Helvetica at the same size without the bump Times needed, and it renders
+     the same on every OS (Times is missing on Android, Linux). */
+  --font-serif: "Source Serif 4", "Source Serif Pro", Georgia, "Times New Roman", serif;
   /* shared size for all micro-labels (~13px, below body) */
   --font-size-label: 0.8rem;
   --accent-soft: #c3d0f5;
@@ -360,26 +363,27 @@ a.project-row {
   padding: 0.55rem 0 1.25rem;
   margin: 0;
 }
-/* Paper and talk titles — Times New Roman at regular weight. Times bold is a
-   newsprint face and reads heavy on screen next to the grotesk, so keep it
-   unbolded; the serif's smaller x-height wants a size bump and no negative
-   tracking to hold its own against the Helvetica metadata below it. */
+/* Paper and talk titles — Source Serif 4, regular weight, optical sizing on. */
 .talk-title {
   font-family: var(--font-serif);
-  font-size: 1.3rem;
+  font-optical-sizing: auto;
+  font-size: 1.2rem;
   font-weight: 400;
-  letter-spacing: 0;
-  line-height: 1.32;
+  letter-spacing: -0.005em;
+  line-height: 1.38;
   color: var(--global-text-color);
   margin-bottom: 0.4rem;
 }
 /* CV publications section — same treatment. Bootstrap's .font-weight-bold
    utility on the markup sets the weight with !important, so match it here. */
-#publications + .card h6.title {
+#publications + .card h6 {
   font-family: var(--font-serif);
-  font-size: 1.2rem;
-  font-weight: 400 !important;
   letter-spacing: 0;
+}
+#publications + .card h6.title {
+  font-size: 1.15rem;
+  font-weight: 400 !important;
+  line-height: 1.38;
 }
 
 .talk-meta {
@@ -398,13 +402,50 @@ a.project-row {
   color: var(--global-text-color-light);
 }
 /* Publication metadata — a publication entry is a citation, so authors and
-   links take the serif too. Times' small x-height needs the size bump to stay
-   legible at this grey, and the tracking is a sans device that opens too far
-   in a serif. Talk metadata keeps the grotesk: it is labels, not a citation. */
+   links take the serif too, with no sans tracking. Talk metadata keeps the
+   grotesk: it is labels, not a citation. */
 .talks--pub .talk-venue {
   font-family: var(--font-serif);
-  font-size: 1rem;
+  font-size: 0.98rem;
   letter-spacing: 0;
+  line-height: 1.5;
+}
+.talks--pub .talk-venue .me {
+  font-weight: 600;
+}
+.talks--pub .pub-status {
+  font-style: italic;
+}
+
+/* Home page — selected publications under the bio */
+.home-pubs {
+  margin-top: 3.2rem;
+  padding-top: 1.6rem;
+  border-top: 1px solid var(--global-divider-color);
+}
+.post h2.home-pubs-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0;
+}
+.home-pubs-head a {
+  color: inherit;
+}
+.home-pubs-head a.home-pubs-all {
+  font-family: var(--font-mono);
+  font-size: var(--font-size-label);
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  color: var(--global-text-color-light);
+}
+.home-pubs-head a.home-pubs-all:hover {
+  color: var(--global-theme-color);
+}
+.talks--selected {
+  margin-top: 0.6rem;
 }
 .talk-venue a {
   color: var(--global-text-color);

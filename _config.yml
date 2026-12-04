@@ -187,7 +187,7 @@ collections:
     output: true
     permalink: /:collection/:title/
   projects:
-    output: true
+    output: false # projects page retired 2026-12
     permalink: /:collection/:title/
 
 announcements:
@@ -221,6 +221,8 @@ kramdown:
 include: ["_pages"]
 exclude:
   - assets/jupyter/
+  - _pages/projects.md # projects page retired 2026-12; entries kept in _projects/
+  - _projects/
   - bin/
   - CONTRIBUTING.md
   - CUSTOMIZE.md

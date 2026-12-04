@@ -1,0 +1,37 @@
+# Single source for the publications list (publications page + home page).
+# authors: write "Junwoo Jung" for me; it is highlighted automatically.
+# status: shown instead of a link when there is no link yet (e.g. in preparation).
+# selected: true → also listed on the home page.
+
+- title: "Beyond Energy: Hamming-Distance Dynamics in Rydberg Quantum Annealing"
+  authors: Junwoo Jung and J. Ahn
+  year: 2026
+  status: in preparation
+  selected: true
+
+- title: "Decay versus Dephasing in Rydberg Analog Optimization: Exchange Rate, Mechanism, and Schedule Design"
+  authors: S. Kim and Junwoo Jung
+  year: 2026
+  link_text: arXiv:2608.29858
+  link: https://arxiv.org/abs/2608.29858
+  selected: true
+
+- title: Shots-to-Approximate-Solution Scaling in Neutral-Atom Quantum Optimization
+  authors: Junwoo Jung and J. Ahn
+  year: 2026
+  link_text: arXiv:2608.12858
+  link: https://arxiv.org/abs/2608.12858
+  selected: true
+
+- title: Quantum-Enhanced Deterministic Inference of k-Independent Set Instances on Neutral Atom Arrays
+  authors: J. Park, Junwoo Jung, and J. Ahn
+  year: 2026
+  link_text: arXiv:2602.05432
+  link: https://arxiv.org/abs/2602.05432
+
+- title: Rydberg-atom graphs for quadratic unconstrained binary optimization problems
+  authors: A. Byun, Junwoo Jung, K. Kim, M. Kim, S. Jeong, H. Jeong, and J. Ahn
+  year: 2024
+  venue: Advanced Quantum Technologies
+  link_text: DOI
+  link: https://doi.org/10.1002/qute.202300398

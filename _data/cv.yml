@@ -50,14 +50,45 @@
 - title: Publications
   type: time_table
   contents:
-    - title: Deterministically Error-Mitigated Performance in Rydberg Quantum Computing for the Maximum Independent Set Problem
+    - title: "Beyond Energy&#58; Hamming-Distance Dynamics in Rydberg Quantum Annealing"
       year: 2026
       description:
-        - J. Park, J. Jung, and J. Ahn. arXiv&#58;2602.05432
+        - J. Jung and J. Ahn. In preparation
+    - title: "Decay versus Dephasing in Rydberg Analog Optimization&#58; Exchange Rate, Mechanism, and Schedule Design"
+      year: 2026
+      description:
+        - S. Kim and J. Jung. <a href='https://arxiv.org/abs/2608.29858' target='_blank'>arXiv&#58;2608.29858</a>
+    - title: Shots-to-Approximate-Solution Scaling in Neutral-Atom Quantum Optimization
+      year: 2026
+      description:
+        - J. Jung and J. Ahn. <a href='https://arxiv.org/abs/2608.12858' target='_blank'>arXiv&#58;2608.12858</a>
+    - title: Quantum-Enhanced Deterministic Inference of k-Independent Set Instances on Neutral Atom Arrays
+      year: 2026
+      description:
+        - J. Park, J. Jung, and J. Ahn. <a href='https://arxiv.org/abs/2602.05432' target='_blank'>arXiv&#58;2602.05432</a>
     - title: Rydberg-atom graphs for quadratic unconstrained binary optimization problems
       year: 2024
       description:
-        - A. Byun, J. Jung, et al. Advanced Quantum Technologies
+        - A. Byun, J. Jung, K. Kim, M. Kim, S. Jeong, H. Jeong, and J. Ahn. <a href='https://doi.org/10.1002/qute.202300398' target='_blank'>Advanced Quantum Technologies</a>
+
+- title: Talks & Presentations
+  type: time_table
+  contents:
+    - title: Deterministically Error-Mitigated Performance in Rydberg Quantum Computing for Maximum Independent Set
+      institution: 2026 QISK Conference, Seoul, South Korea
+      year: Feb 2026
+      description:
+        - Poster
+    - title: Efficiency of Quantum Computing
+      institution: CAMPUS Asia Program, Institute of Science Tokyo, Japan
+      year: Jan 2026
+      description:
+        - Oral presentation
+    - title: Resource Theory of Quantum Computing
+      institution: CAMPUS Asia Program, KAIST, Daejeon, South Korea
+      year: Aug 2025
+      description:
+        - Oral presentation (Second Place Presentation Award)
 
 - title: Honors & Awards
   type: time_table

@@ -13,7 +13,7 @@ profile:
   more_info: Hakone, 2026
 
 news: false
-selected_papers: false
+selected_papers: true
 social: true
 ---
 

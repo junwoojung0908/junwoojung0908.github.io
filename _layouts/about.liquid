@@ -73,10 +73,13 @@ layout: default
 
     <!-- Selected papers -->
     {% if page.selected_papers %}
-      <h2>
-        <a href="{{ '/publications/' | relative_url }}" style="color: inherit">selected publications</a>
-      </h2>
-      {% include selected_papers.liquid %}
+      <section class="home-pubs">
+        <h2 class="home-pubs-head">
+          <a href="{{ '/publications/' | relative_url }}">selected publications</a>
+          <a class="home-pubs-all" href="{{ '/publications/' | relative_url }}">all publications &amp; talks &rarr;</a>
+        </h2>
+        {% include pub_list.liquid selected=true %}
+      </section>
     {% endif %}
 
     {% if site.newsletter.enabled and site.footer_fixed %}
