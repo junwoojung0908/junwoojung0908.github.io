@@ -14,14 +14,12 @@
   year: 2026
   link_text: arXiv:2608.29858
   link: https://arxiv.org/abs/2608.29858
-  selected: true
 
 - title: Shots-to-Approximate-Solution Scaling in Neutral-Atom Quantum Optimization
   authors: Junwoo Jung and J. Ahn
   year: 2026
   link_text: arXiv:2608.12858
   link: https://arxiv.org/abs/2608.12858
-  selected: true
 
 - title: Quantum-Enhanced Deterministic Inference of k-Independent Set Instances on Neutral Atom Arrays
   authors: J. Park, Junwoo Jung, and J. Ahn
@@ -35,3 +33,4 @@
   venue: Advanced Quantum Technologies
   link_text: DOI
   link: https://doi.org/10.1002/qute.202300398
+  selected: true
