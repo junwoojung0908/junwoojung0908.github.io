@@ -1,0 +1,131 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{mathptmx}
+\usepackage[left=0.8in,right=0.8in,top=0.7in,bottom=0.75in]{geometry}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+
+\definecolor{linkblue}{RGB}{0,0,160}
+\newcommand{\link}[2]{\href{#1}{\textcolor{linkblue}{#2}}}
+
+\pagestyle{plain}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{2em}
+
+% Section titles: small caps with a full-width rule
+\titleformat{\section}{\large\scshape\bfseries\raggedright}{}{0em}{}[\vspace{-0.55em}\rule{\textwidth}{0.5pt}]
+\titlespacing*{\section}{0pt}{1.05em}{0.45em}
+
+\setlist[itemize]{leftmargin=1.1em,labelsep=0.45em,itemsep=0.05em,topsep=0.15em,parsep=0pt,label=\textbullet}
+
+% \entry{Title}{Dates}{Organization}{Location}
+\newcommand{\entry}[4]{%
+  \textbf{#1}\hfill\textbf{#2}\\
+  \textit{#3}\hfill\textit{#4}\par}
+\newcommand{\entrygap}{\vspace{0.55em}}
+% publication / talk line with right-aligned year
+\newcommand{\yr}[1]{{\unskip\nobreak\hfil\penalty50\hskip1em\hbox{}\nobreak\hfill\mbox{#1}\parfillskip=0pt\par}}
+
+\begin{document}
+
+\begin{center}
+  {\fontsize{24}{28}\selectfont\scshape Junwoo Jung}\\[0.55em]
+  {\small
+  \link{mailto:gguby@kaist.ac.kr}{gguby@kaist.ac.kr} \textperiodcentered{} +82 10-9798-0908 \textperiodcentered{} Seoul, South Korea \textperiodcentered{}
+  \link{https://junwoojung0908.github.io}{Personal Website} \textperiodcentered{}
+  \link{https://scholar.google.com/citations?user=uUQhFGAAAAAJ}{Google Scholar}}
+\end{center}
+\vspace{-0.3em}
+\rule{\textwidth}{0.5pt}
+
+\section{Research Interests}
+Neutral-atom quantum computing; analog quantum optimization; noise and decoherence in quantum hardware; quantum resource theory
+
+\section{Education}
+\entry{Korea Advanced Institute of Science and Technology (KAIST)}{Mar 2023 -- Feb 2027 (expected)}{B.S. in Physics}{Daejeon, Korea}
+\begin{itemize}
+  \item GPA: 3.78 / 4.30
+  \item Thesis: \link{https://junwoojung0908.github.io/assets/pdf/Junwoo_Jung_BSc_Thesis_KAIST_2026.pdf}{\textit{Combinatorial Optimization on Neutral Atom Arrays: Problem Encoding, Noise Mitigation, and Approximate-Solution Performance Evaluation}} (Advisor: Prof.\ Jaewook Ahn)
+  \item Coursework: Scientific Computing for QIS (Graduate), Quantum Information I/II, Quantum Mechanics I/II
+\end{itemize}
+\entrygap
+\entry{Nanyang Technological University (NTU)}{Aug 2024 -- Jan 2025}{Exchange Program (coursework in Math and Physics; research at The inQlings)}{Singapore}
+
+\section{Research Experience}
+\entry{Research Intern}{Sep 2025 -- Present}{Quantum Computing Lab (Prof.\ Jaewook Ahn)}{KAIST}
+\begin{itemize}
+  \item \textbf{Hands-on experimental work} on the Rydberg-atom setup: operated and tuned \textbf{servo/PID frequency locks} for 780\,nm and 820\,nm lasers (adjusting current and voltage), \textbf{free-space beam alignment}, and \textbf{fiber coupling}.
+  \item Developed an approximation-ratio-resolved \textbf{shots-to-solution framework, STS($r$)}; on \textbf{QuEra Aquila} (King's-lattice MIS, $N = 30$--$125$), annealing consistently beat an excitation-matched random baseline.
+  \item Developed a \textbf{Deterministic Error Mitigation (DEM)} protocol using a binomial Hamming-shell noise model; on \textbf{Pasqal Fresnel} data, identified a quantum--classical crossover near $N \approx 13$.
+  \item Studying \textbf{Hamming-distance dynamics} of Rydberg annealing (manuscript in preparation).
+\end{itemize}
+\entrygap
+\entry{Research Intern}{Jan 2025 -- Aug 2025}{Condensed Matter Theory Group (Prof.\ Gil Young Cho)}{KAIST}
+\begin{itemize}
+  \item Studied subleading corrections to the entanglement area law and \textbf{chiral central charge} extraction.
+\end{itemize}
+\entrygap
+\entry{Visiting Research Intern}{Aug 2024 -- Jan 2025}{The inQlings (Prof.\ Nelly Ng)}{NTU, Singapore}
+\begin{itemize}
+  \item Investigated the gap between \textbf{Thermal Operations (TO)} and \textbf{Gibbs-Preserving Covariant (GPC)} channels; wrote an internal manuscript draft on catalysis-based approaches relating the two.
+\end{itemize}
+\entrygap
+\entry{Research Intern}{Apr 2024 -- Jul 2024}{Complex Systems \& Statistical Physics Lab (Prof.\ Hawoong Jeong)}{KAIST}
+\begin{itemize}
+  \item Studied entanglement theory and catalytic transformations under LOCC-style constraints.
+\end{itemize}
+\entrygap
+\entry{Research Intern}{Sep 2023 -- Feb 2024}{Quantum Matter Lab (Prof.\ Jae-yoon Choi)}{KAIST}
+\begin{itemize}
+  \item Built Python lab-monitoring and data-analysis utilities and simulations for the group's experiments.
+\end{itemize}
+\entrygap
+\entry{Research Intern}{Jun 2023 -- Sep 2023}{Quantum Computing Lab (Prof.\ Jaewook Ahn)}{KAIST}
+\begin{itemize}
+  \item Rydberg-atom graph encodings of \textbf{QUBO} problems; optimized atom arrangements (\textit{Adv.\ Quantum Technol.}, 2024).
+\end{itemize}
+
+\section{Publications \& Preprints}
+\begin{itemize}
+  \item \textbf{J.~Jung} and J.~Ahn. \textit{Beyond Energy: Hamming-Distance Dynamics in Rydberg Quantum Annealing}. In preparation. \yr{2026}
+  \item S.~Kim and \textbf{J.~Jung}. \textit{Decay versus Dephasing in Rydberg Analog Optimization: Exchange Rate, Mechanism, and Schedule Design}. \textbf{arXiv:2608.29858} \link{https://arxiv.org/abs/2608.29858}{[link]}. \yr{2026}
+  \item \textbf{J.~Jung} and J.~Ahn. \textit{Shots-to-Approximate-Solution Scaling in Neutral-Atom Quantum Optimization}. \textbf{arXiv:2608.12858} \link{https://arxiv.org/abs/2608.12858}{[link]}. \yr{2026}
+  \item J.~Park, \textbf{J.~Jung}, and J.~Ahn. \textit{Quantum-Enhanced Deterministic Inference of k-Independent Set Instances on Neutral Atom Arrays}. \textbf{arXiv:2602.05432} \link{https://arxiv.org/abs/2602.05432}{[link]}. \yr{2026}
+  \item A.~Byun, \textbf{J.~Jung}, K.~Kim, M.~Kim, S.~Jeong, H.~Jeong, and J.~Ahn. \textit{Rydberg-atom graphs for quadratic unconstrained binary optimization problems}. \textbf{Advanced Quantum Technologies}, 2300398. \link{https://doi.org/10.1002/qute.202300398}{[DOI]}. \yr{2024}
+\end{itemize}
+
+\section{Talks \& Presentations}
+\begin{itemize}
+  \item \textbf{Poster}, 2026 QISK Conference, Seoul. \textit{``Deterministically Error-Mitigated Performance in Rydberg Quantum Computing for the Maximum Independent Set Problem.''} \yr{Feb 2026}
+  \item \textbf{Oral}, CAMPUS Asia Program, Institute of Science Tokyo. \textit{``Efficiency of Quantum Computing.''} \yr{Jan 2026}
+  \item \textbf{Oral}, CAMPUS Asia Program, KAIST, Daejeon. \textit{``Resource Theory of Quantum Computing.''} (Second Place Presentation Award) \yr{Aug 2025}
+\end{itemize}
+
+\section{Honors \& Awards}
+\entry{Second Place Presentation Award}{Aug 2025}{2025 CAMPUS Asia Joint Research Presentation}{KAIST, Korea}
+
+
+\section{Selected Training \& Workshops}
+\entry{Selected Participant}{Dec 2025}{KIAS-SNU Physics Winter Camp 2025 (New States of Quantum Matter and AI-driven Physics)}{Seoul, Korea}
+\entrygap
+\entry{Summer Student}{Summer 2025}{Technical University of Denmark (DTU)}{Lyngby, Denmark}
+\begin{itemize}
+  \item Scientific Methods for QIS (5 ECTS); project on classical shadow tomography of the 1D TFIM transition. \link{https://github.com/junwoojung0908/Ising_Model_Classical_shadow}{[Code]}
+\end{itemize}
+\entrygap
+\entry{Participant}{Jan 2024}{KAIST-MIT Quantum Winter School}{Daejeon, Korea}
+
+\section{Technical Skills}
+\begin{itemize}
+  \item \textbf{Experimental:} Laser frequency locking (servo/PID; 780\,nm, 820\,nm), free-space alignment, fiber coupling.
+  \item \textbf{Quantum Platforms:} QuEra Aquila (experiment design, analysis); Pasqal Fresnel (data analysis).
+  \item \textbf{Programming:} Python (NumPy, SciPy, QuTiP, NetworkX), Julia, Mathematica, C++, MATLAB.
+  \item \textbf{Languages:} Korean (Native), English (Fluent).
+\end{itemize}
+
+\end{document}
