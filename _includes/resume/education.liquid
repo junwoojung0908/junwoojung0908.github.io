@@ -57,6 +57,15 @@
               </li>
             </ul>
           {% endif %}
+          {% if content.highlights %}
+            <ul class="items">
+              {% for item in content.highlights %}
+                <li>
+                  <span class="item">{{ item }}</span>
+                </li>
+              {% endfor %}
+            </ul>
+          {% endif %}
         </div>
       </div>
     </li>

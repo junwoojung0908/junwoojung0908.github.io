@@ -54,7 +54,11 @@
       "studyType": "High School Diploma",
       "location": "Busan, Korea",
       "startDate": "2020-03",
-      "endDate": "2023-02"
+      "endDate": "2023-02",
+      "highlights": [
+        "Research Award in Physics (graduation)",
+        "R&E Excellence Award in Physics (one of two physics teams awarded)"
+      ]
     }
   ],
   "work": [
