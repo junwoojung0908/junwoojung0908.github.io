@@ -46,7 +46,7 @@
       institution: Quantum Computing Lab (Prof. Jaewook Ahn), KAIST
       year: Jun 2023 – Sep 2023
       description:
-        - Rydberg-atom graph constructions for QUBO mapping
+        - Graph-construction method for encoding QUBO problems into Rydberg-atom graphs
 
 - title: Publications
   type: time_table

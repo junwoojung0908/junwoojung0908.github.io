@@ -100,7 +100,7 @@
       "startDate": "2023-06",
       "endDate": "2023-09",
       "highlights": [
-        "Worked on Rydberg-atom graph constructions for QUBO problems on neutral-atom arrays; optimized atom arrangements and graph embeddings supporting the Advanced Quantum Technologies (2024) publication."
+        "Developed the graph-construction method for encoding QUBO problems into Rydberg-atom graphs, used in the experiments reported in Advanced Quantum Technologies (2024)."
       ]
     }
   ],
