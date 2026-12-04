@@ -7,7 +7,6 @@
   authors: Junwoo Jung and J. Ahn
   year: 2026
   status: in preparation
-  selected: true
 
 - title: "Decay versus Dephasing in Rydberg Analog Optimization: Exchange Rate, Mechanism, and Schedule Design"
   authors: S. Kim and Junwoo Jung
@@ -20,6 +19,7 @@
   year: 2026
   link_text: arXiv:2608.12858
   link: https://arxiv.org/abs/2608.12858
+  selected: true
 
 - title: Quantum-Enhanced Deterministic Inference of k-Independent Set Instances on Neutral Atom Arrays
   authors: J. Park, Junwoo Jung, and J. Ahn
