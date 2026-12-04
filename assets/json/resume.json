@@ -58,6 +58,7 @@
       "startDate": "2025-09",
       "endDate": "",
       "highlights": [
+        "Hands-on lab work on the Rydberg-atom experiment: operated and tuned servo/PID frequency locks for 780 nm and 820 nm lasers (adjusting laser current and voltage to acquire and hold lock), free-space beam alignment, and fiber coupling.",
         "Developed an approximation-ratio-resolved shots-to-solution (STS) framework for hybrid neutral-atom optimization, modeling postprocessed outputs via a degeneracy-weighted Boltzmann shell distribution parameterized by a single quality parameter β̃.",
         "Introduced an excitation-matched random baseline β̃_rand(p_exc) to isolate genuine quantum structural exploitation from excitation-density effects, correcting a systematic confound in existing Rydberg benchmarking literature.",
         "Ran QuEra Aquila experiments (King's-lattice MIS, N ∈ [30, 125], 500 shots/instance) and measured Δβ̃_ann = 0.23–0.40 across all system sizes and hardness bins, confirming that adiabatic annealing genuinely exploits low-energy solution structure.",
@@ -84,6 +85,16 @@
       "highlights": [
         "Investigated the gap between Thermal Operations (TO) and Gibbs-Preserving Covariant (GPC) channels in quantum resource theory.",
         "Produced an internal manuscript draft on catalysis-based approaches relating TO and GPC under robustness assumptions; conjectured that fully non-degenerate spectra make GPC equivalent to TO."
+      ]
+    },
+    {
+      "name": "Quantum Matter Lab (Prof. Jae-yoon Choi), KAIST",
+      "position": "Research Intern",
+      "location": "Daejeon, Korea",
+      "startDate": "2023-09",
+      "endDate": "2024-02",
+      "highlights": [
+        "Built Python lab-monitoring and data-analysis utilities and ran Python-based simulations supporting the group's experiments."
       ]
     },
     {
@@ -163,6 +174,10 @@
     }
   ],
   "skills": [
+    {
+      "name": "Experimental",
+      "keywords": ["Laser frequency stabilization (servo/PID tuning, 780 & 820 nm)", "Free-space optical alignment", "Fiber coupling"]
+    },
     { "name": "Programming", "keywords": ["Python", "Mathematica"] },
     {
       "name": "Platforms",

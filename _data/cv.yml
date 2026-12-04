@@ -19,6 +19,7 @@
       institution: Quantum Computing Lab (Prof. Jaewook Ahn), KAIST
       year: Sep 2025 – present
       description:
+        - "Hands-on: servo/PID frequency locking of 780 nm and 820 nm lasers, free-space alignment, fiber coupling"
         - Deterministic error mitigation for Rydberg MIS experiments
         - TTS(r) scaling for analog optimization on QuEra Aquila
     - title: Research Intern
@@ -117,5 +118,6 @@
 - title: Skills
   type: list
   contents:
+    - <u>Experimental:</u> Laser frequency stabilization (servo/PID tuning, 780 & 820 nm), free-space optical alignment, fiber coupling
     - <u>Programming:</u> Python (NumPy, SciPy, QuTiP), Julia, Mathematica
     - <u>Topics:</u> Quantum error mitigation, resource theories, neutral-atom platforms, entanglement theory
