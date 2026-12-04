@@ -55,10 +55,10 @@
       year: 2026
       description:
         - J. Jung and J. Ahn. In preparation
-    - title: "Decay versus Dephasing in Rydberg Analog Optimization&#58; Exchange Rate, Mechanism, and Schedule Design"
+    - title: "Decay versus dephasing in Rydberg analog optimization&#58; the exchange rate depends on the readout"
       year: 2026
       description:
-        - S. Kim and J. Jung. <a href='https://arxiv.org/abs/2608.29858' target='_blank'>arXiv&#58;2608.29858</a>
+        - S. Kim, M. Kim, and J. Jung. <a href='https://arxiv.org/abs/2608.29858' target='_blank'>arXiv&#58;2608.29858</a>
     - title: Shots-to-Approximate-Solution Scaling in Neutral-Atom Quantum Optimization
       year: 2026
       description:
