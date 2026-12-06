@@ -119,5 +119,5 @@
   type: list
   contents:
     - <u>Experimental:</u> Laser frequency stabilization (servo/PID tuning, 780 & 820 nm), free-space optical alignment, fiber coupling
-    - <u>Programming:</u> Python (NumPy, SciPy, QuTiP), Julia, Mathematica
+    - <u>Programming:</u> Python (NumPy, SciPy, QuTiP, NetworkX), Mathematica
     - <u>Topics:</u> Quantum error mitigation, resource theories, neutral-atom platforms, entanglement theory
