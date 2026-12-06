@@ -8,16 +8,24 @@
 
 {%- for key in order -%}
   {%- assign items = r[key] -%}
-  {%- if items == nil or items.size == 0 -%}{%- continue -%}{%- endif -%}
+  {%- if items == null or items.size == 0 -%}{%- continue -%}{%- endif -%}
   {%- case key -%}
-    {%- when 'interests' -%}{%- assign head = 'research interests' -%}
-    {%- when 'education' -%}{%- assign head = 'education' -%}
-    {%- when 'work' -%}{%- assign head = 'research experience' -%}
-    {%- when 'publications' -%}{%- assign head = 'publications' -%}
-    {%- when 'awards' -%}{%- assign head = 'honors & awards' -%}
-    {%- when 'volunteer' -%}{%- assign head = 'training & workshops' -%}
-    {%- when 'skills' -%}{%- assign head = 'skills' -%}
-    {%- when 'languages' -%}{%- assign head = 'languages' -%}
+    {%- when 'interests' -%}
+      {%- assign head = 'research interests' -%}
+    {%- when 'education' -%}
+      {%- assign head = 'education' -%}
+    {%- when 'work' -%}
+      {%- assign head = 'research experience' -%}
+    {%- when 'publications' -%}
+      {%- assign head = 'publications' -%}
+    {%- when 'awards' -%}
+      {%- assign head = 'honors & awards' -%}
+    {%- when 'volunteer' -%}
+      {%- assign head = 'training & workshops' -%}
+    {%- when 'skills' -%}
+      {%- assign head = 'skills' -%}
+    {%- when 'languages' -%}
+      {%- assign head = 'languages' -%}
   {%- endcase %}
   <section class="cv-section" id="{{ key }}">
     <h2 class="cv-head">{{ head }}</h2>
@@ -27,7 +35,11 @@
         <div class="cv-date"></div>
         <div class="cv-body">
           {%- for l in items -%}
-            {{ l.language }} <span class="cv-muted">({{ l.fluency }})</span>{% unless forloop.last %}<span class="cv-sep"> · </span>{% endunless %}
+            {{ l.language }}
+            <span class="cv-muted">({{ l.fluency }})</span>
+            {%- unless forloop.last -%}
+              <span class="cv-sep"> · </span>
+            {%- endunless %}
           {%- endfor -%}
         </div>
       </div>
@@ -40,7 +52,7 @@
         {%- assign d1 = e.startDate | default: e.releaseDate | default: e.date | default: '' | replace: '-', '.' -%}
         {%- assign d2 = e.endDate | replace: '-', '.' -%}
         {%- if e.startDate -%}
-          {%- if e.endDate == '' or e.endDate == nil -%}
+          {%- if e.endDate == '' or e.endDate == null -%}
             {%- assign date = d1 | append: ' – present' -%}
           {%- elsif d1 == d2 -%}
             {%- assign date = d1 -%}
@@ -50,56 +62,93 @@
         {%- else -%}
           {%- assign date = d1 -%}
         {%- endif %}
-      <div class="cv-row">
-        <div class="cv-date">
-          {%- if key == 'interests' or key == 'skills' -%}{{ e.name }}{%- else -%}{{ date }}{%- endif -%}
+        <div class="cv-row">
+          <div class="cv-date">
+            {%- if key == 'interests' or key == 'skills' -%}{{ e.name }}{%- else -%}{{ date }}{%- endif -%}
+          </div>
+          <div class="cv-body">
+            {%- case key -%}
+              {%- when 'interests', 'skills' -%}
+                <div class="cv-line">{{ e.keywords | join: '<span class="cv-sep"> · </span>' }}</div>
+
+              {%- when 'education' -%}
+                <div class="cv-title">{{ e.institution }}</div>
+                <div class="cv-org">
+                  {{ e.studyType -}}
+                  {%- if e.location -%}
+                    <span class="cv-sep"> · </span>{{ e.location -}}
+                  {%- endif %}
+                </div>
+                {%- if e.courses and e.courses.size > 0 -%}
+                  <div class="cv-line cv-muted">{{ e.courses | join: '<span class="cv-sep"> · </span>' }}</div>
+                {%- endif -%}
+                {%- if e.thesis or e.highlights -%}
+                  <ul class="cv-points">
+                    {%- if e.thesis -%}
+                      <li>
+                        Thesis:
+                        <a href="{{ e.thesis.url | relative_url }}" target="_blank" rel="noopener noreferrer">{{ e.thesis.title }}</a> (advisor:
+                        {{ e.thesis.advisor }})
+                      </li>
+                    {%- endif -%}
+                    {%- for h in e.highlights -%}
+                      <li>{{ h }}</li>
+                    {%- endfor -%}
+                  </ul>
+                {%- endif -%}
+
+              {%- when 'work' -%}
+                <div class="cv-title">{{ e.position }}</div>
+                <div class="cv-org">
+                  {{ e.name -}}
+                  {%- if e.location -%}
+                    <span class="cv-sep"> · </span>{{ e.location -}}
+                  {%- endif %}
+                </div>
+                {%- if e.highlights and e.highlights.size > 0 -%}
+                  <ul class="cv-points">
+                    {%- for h in e.highlights -%}
+                      <li>{{ h }}</li>
+                    {%- endfor -%}
+                  </ul>
+                {%- endif -%}
+
+              {%- when 'volunteer' -%}
+                <div class="cv-title">{{ e.organization }}</div>
+                <div class="cv-org">
+                  {{ e.position -}}
+                  {%- if e.location -%}
+                    <span class="cv-sep"> · </span>{{ e.location -}}
+                  {%- endif %}
+                </div>
+                {%- if e.highlights and e.highlights.size > 0 -%}
+                  <ul class="cv-points">
+                    {%- for h in e.highlights -%}
+                      <li>{{ h }}</li>
+                    {%- endfor -%}
+                  </ul>
+                {%- endif -%}
+
+              {%- when 'awards' -%}
+                <div class="cv-title">{{ e.title }}</div>
+                <div class="cv-org">{{ e.awarder }}</div>
+                {%- if e.summary -%}
+                  <div class="cv-line cv-muted">{{ e.summary }}</div>
+                {%- endif -%}
+
+              {%- when 'publications' -%}
+                <div class="cv-title">
+                  {% if e.url -%}
+                    <a href="{{ e.url }}">{{ e.name }}</a>
+                  {%- else -%}
+                    {{- e.name -}}
+                  {%- endif %}
+                </div>
+                <div class="cv-org">{{ e.summary | replace: 'J. Jung', '<span class="me">J. Jung</span>' }}</div>
+                <div class="cv-line cv-muted">{{ e.publisher }}</div>
+            {%- endcase %}
+          </div>
         </div>
-        <div class="cv-body">
-          {%- case key -%}
-            {%- when 'interests' or 'skills' -%}
-              <div class="cv-line">{{ e.keywords | join: '<span class="cv-sep"> · </span>' }}</div>
-
-            {%- when 'education' -%}
-              <div class="cv-title">{{ e.institution }}</div>
-              <div class="cv-org">{{ e.studyType }}{% if e.location %}<span class="cv-sep"> · </span>{{ e.location }}{% endif %}</div>
-              {%- if e.courses and e.courses.size > 0 -%}
-                <div class="cv-line cv-muted">{{ e.courses | join: '<span class="cv-sep"> · </span>' }}</div>
-              {%- endif -%}
-              {%- if e.thesis or e.highlights -%}
-                <ul class="cv-points">
-                  {%- if e.thesis -%}
-                    <li>Thesis: <a href="{{ e.thesis.url | relative_url }}" target="_blank" rel="noopener noreferrer">{{ e.thesis.title }}</a> (advisor: {{ e.thesis.advisor }})</li>
-                  {%- endif -%}
-                  {%- for h in e.highlights -%}<li>{{ h }}</li>{%- endfor -%}
-                </ul>
-              {%- endif -%}
-
-            {%- when 'work' -%}
-              <div class="cv-title">{{ e.position }}</div>
-              <div class="cv-org">{{ e.name }}{% if e.location %}<span class="cv-sep"> · </span>{{ e.location }}{% endif %}</div>
-              {%- if e.highlights and e.highlights.size > 0 -%}
-                <ul class="cv-points">{%- for h in e.highlights -%}<li>{{ h }}</li>{%- endfor -%}</ul>
-              {%- endif -%}
-
-            {%- when 'volunteer' -%}
-              <div class="cv-title">{{ e.organization }}</div>
-              <div class="cv-org">{{ e.position }}{% if e.location %}<span class="cv-sep"> · </span>{{ e.location }}{% endif %}</div>
-              {%- if e.highlights and e.highlights.size > 0 -%}
-                <ul class="cv-points">{%- for h in e.highlights -%}<li>{{ h }}</li>{%- endfor -%}</ul>
-              {%- endif -%}
-
-            {%- when 'awards' -%}
-              <div class="cv-title">{{ e.title }}</div>
-              <div class="cv-org">{{ e.awarder }}</div>
-              {%- if e.summary -%}<div class="cv-line cv-muted">{{ e.summary }}</div>{%- endif -%}
-
-            {%- when 'publications' -%}
-              <div class="cv-title">{% if e.url %}<a href="{{ e.url }}">{{ e.name }}</a>{% else %}{{ e.name }}{% endif %}</div>
-              <div class="cv-org">{{ e.summary | replace: 'J. Jung', '<span class="me">J. Jung</span>' }}</div>
-              <div class="cv-line cv-muted">{{ e.publisher }}</div>
-          {%- endcase %}
-        </div>
-      </div>
       {%- endfor -%}
     {%- endif %}
   </section>
