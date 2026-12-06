@@ -1,26 +1,36 @@
 /*******************************************************************************
  * Custom design overrides — junwoojung0908.github.io
- * Direction: "Swiss Technical" — cool white, cobalt accent, neue-grotesk.
- * Type + grid + hairlines. Accent (cobalt) used sparingly.
+ * Direction: Swiss modern — one grotesk (Helvetica), flush-left, asymmetric
+ * grid, hairlines instead of boxes, ink + one cobalt accent used sparingly.
+ *
+ * Type system (html = 17px):
+ *   label    0.8rem   micro-labels, nav, dates, captions
+ *   body     1rem     running text, metadata
+ *   lead     1.25rem  section heads, paper/talk titles
+ *   title    2.4rem   page titles
+ *   display  3.1rem   home headline
+ * Weights: regular (400) and bold (700) only.
  ******************************************************************************/
 
-/* ── Font stacks ──────────────────────────────────────────────────────────── */
-
 :root {
-  /* Helvetica everywhere — display, body, and the micro-label treatment.
-     --font-mono keeps its name for the letter-spaced label styling it drives;
-     it is no longer a monospace stack. */
   --font-sans: "Helvetica Neue", "Helvetica", Arial, sans-serif;
   --font-display: var(--font-sans);
   --font-body: var(--font-sans);
+  /* --font-mono keeps its name for the letter-spaced label treatment; it is
+     the same grotesk, not a monospace face. */
   --font-mono: var(--font-sans);
-  /* Paper and talk titles — publications page, talks list, CV publications.
-     Source Serif 4 is a screen serif with a large x-height: it sits next to
-     Helvetica at the same size without the bump Times needed, and it renders
-     the same on every OS (Times is missing on Android, Linux). */
-  --font-serif: "Source Serif 4", "Source Serif Pro", Georgia, "Times New Roman", serif;
-  /* shared size for all micro-labels (~13px, below body) */
-  --font-size-label: 0.8rem;
+
+  --fs-label: 0.8rem;
+  --fs-body: 1rem;
+  --fs-lead: 1.25rem;
+  --fs-title: 2.4rem;
+  --fs-display: 3.1rem;
+  /* kept for any template that still refers to it */
+  --font-size-label: var(--fs-label);
+
+  --fw-regular: 400;
+  --fw-bold: 700;
+
   --accent-soft: #c3d0f5;
 }
 
@@ -49,18 +59,23 @@ html[data-theme="dark"] {
 
 /* ── Typography ───────────────────────────────────────────────────────────── */
 
+html {
+  font-size: 17px;
+}
+
 body {
   font-family: var(--font-body);
+  font-size: var(--fs-body);
+  font-weight: var(--fw-regular);
   letter-spacing: -0.01em;
   line-height: 1.65;
 }
 
-/* Profile caption — theme default is generic monospace */
-.profile .more-info {
-  font-family: var(--font-body);
+strong,
+b {
+  font-weight: var(--fw-bold);
 }
 
-/* All headings: grotesk, tight tracking, bold */
 h1,
 h2,
 h3,
@@ -68,25 +83,35 @@ h4,
 h5,
 h6,
 .post-title,
-.card-title,
-.project-title {
+.card-title {
   font-family: var(--font-display);
+  font-weight: var(--fw-bold);
   letter-spacing: -0.02em;
-  font-weight: 700;
 }
 
-/* Page title (inner pages) — large grotesk lockup */
+/* Page title (inner pages) */
 .post-title {
-  font-size: 2.4rem;
+  font-size: var(--fs-title);
   letter-spacing: -0.032em;
 }
 
-/* Markdown section headers inside pages (## publications, ## talks, ...) */
+/* Section heads inside pages (## publications, ## talks, ...) */
 .post h2 {
-  font-size: 1.15rem;
-  font-weight: 700;
+  font-size: var(--fs-lead);
   letter-spacing: -0.015em;
   margin-top: 2.4rem;
+}
+
+/* Shared label treatment */
+.label,
+.masthead .eyebrow,
+.talks h2.year,
+.gallery h2.year,
+.cv-date,
+.cv-pdf {
+  font-family: var(--font-mono);
+  font-size: var(--fs-label);
+  font-weight: var(--fw-regular);
 }
 
 /* ── Navigation ───────────────────────────────────────────────────────────── */
@@ -95,28 +120,25 @@ h6,
   border-bottom: 1px solid var(--global-divider-color);
 }
 
-/* Site name */
+/* Site name — "Junwoo" bold, "Jung" regular (the markup asks for "lighter") */
 .navbar-brand.title {
   font-family: var(--font-display);
-  font-size: 1.12rem;
-  font-weight: 700;
+  font-size: var(--fs-body);
+  font-weight: var(--fw-regular) !important;
   letter-spacing: -0.02em;
 }
-
-/* Korean mark — same grotesk, smaller + muted so the Latin name stays primary */
 .navbar-brand.title .brand-ko {
-  font-family: var(--font-display);
-  font-size: 0.92rem;
-  font-weight: 400;
+  font-size: var(--fs-body);
+  font-weight: var(--fw-regular);
   color: var(--global-text-color-light);
   margin-left: 0.5rem;
   letter-spacing: 0;
 }
 
-/* Nav items — IBM Plex Mono, lowercase, cobalt underline on hover/active */
 .nav-link {
   font-family: var(--font-mono);
-  font-size: var(--font-size-label);
+  font-size: var(--fs-label);
+  font-weight: var(--fw-regular);
   text-transform: lowercase;
   position: relative;
   padding-bottom: 3px !important;
@@ -144,24 +166,24 @@ h6,
   transform: scaleX(1);
 }
 
-/* "outside the lab" — muted nav link (intentional) */
-.nav-link-muted {
-  opacity: 0.5;
-  transition: opacity 0.22s ease;
+/* "outside the lab" — secondary, set in the light text color rather than
+   faded, so it still meets contrast */
+.navbar .nav-link.nav-link-muted {
+  color: var(--global-text-color-light) !important;
+  transition: color 0.22s ease;
 
   &:hover {
-    opacity: 1;
+    color: var(--global-text-color) !important;
   }
 }
-
 .nav-item.active .nav-link-muted {
-  opacity: 1;
+  color: var(--global-text-color) !important;
 }
 
-/* music — single editorial mono link */
+/* music — single label link */
 .music-link {
   font-family: var(--font-mono);
-  font-size: var(--font-size-label);
+  font-size: var(--fs-label);
   text-transform: uppercase;
   letter-spacing: 0.08em;
   margin-top: 1.25rem;
@@ -177,7 +199,7 @@ h6,
 
 /* ── Links — ink + cobalt soft underline, cobalt on hover ─────────────────── */
 
-a:not(.nav-link):not(.navbar-brand):not(.btn):not(.badge):not(.project-row) {
+a:not(.nav-link):not(.navbar-brand):not(.btn):not(.badge) {
   color: var(--global-text-color);
   text-decoration: none;
   transition: color 0.2s ease;
@@ -188,33 +210,30 @@ a:not(.nav-link):not(.navbar-brand):not(.btn):not(.badge):not(.project-row) {
   }
 }
 
-/* Body content links — soft cobalt underline, cobalt on hover. Scoped to .post. */
-.post a[href]:not([href=""]):not(.nav-link):not(.navbar-brand):not(.btn):not(.badge):not(.project-row):not(.float-right) {
+.post a[href]:not([href=""]):not(.nav-link):not(.navbar-brand):not(.btn):not(.badge):not(.float-right):not(.cv-pdf) {
   border-bottom: 1px solid var(--accent-soft);
   transition:
     color 0.2s ease,
     border-color 0.2s ease;
 }
-.post a[href]:not([href=""]):not(.nav-link):not(.navbar-brand):not(.btn):not(.badge):not(.project-row):not(.float-right):hover {
+.post a[href]:not([href=""]):not(.nav-link):not(.navbar-brand):not(.btn):not(.badge):not(.float-right):not(.cv-pdf):hover {
   color: var(--global-theme-color);
   border-color: var(--global-theme-color);
 }
 
-/* ── About masthead — Swiss left-aligned headline + 2-col body ────────────── */
+/* ── About masthead — left-aligned headline + asymmetric 2-col grid ───────── */
 
 .masthead {
   padding: 0 0 1.8rem;
 }
 .masthead .eyebrow {
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
   letter-spacing: 0.13em;
   text-transform: uppercase;
   color: var(--global-theme-color);
 }
 .masthead .headline {
-  font-size: 3.1rem;
-  font-weight: 700;
+  font-size: var(--fs-display);
+  font-weight: var(--fw-bold);
   letter-spacing: -0.038em;
   line-height: 1.02;
   margin: 1.05rem 0 0;
@@ -227,12 +246,11 @@ a:not(.nav-link):not(.navbar-brand):not(.btn):not(.badge):not(.project-row) {
   align-items: start;
   padding-top: 3.5rem;
 }
+/* Body size, with the measure held to ~70 characters */
 .about-bio p {
-  font-size: 1.1rem;
+  font-size: var(--fs-body);
   line-height: 1.75;
-}
-.about-bio strong {
-  font-weight: 700;
+  max-width: 36em;
 }
 
 .about-side .side-photo {
@@ -249,7 +267,7 @@ a:not(.nav-link):not(.navbar-brand):not(.btn):not(.badge):not(.project-row) {
 .about-side .side-cap {
   margin-top: 0.55rem;
   font-family: var(--font-mono);
-  font-size: var(--font-size-label);
+  font-size: var(--fs-label);
   letter-spacing: 0.02em;
   color: var(--global-text-color-light);
 }
@@ -258,7 +276,7 @@ a:not(.nav-link):not(.navbar-brand):not(.btn):not(.badge):not(.project-row) {
   padding-top: 1.2rem;
   border-top: 1px solid var(--global-divider-color);
   font-family: var(--font-mono);
-  font-size: var(--font-size-label);
+  font-size: var(--fs-label);
   letter-spacing: 0.02em;
   line-height: 2.1;
 }
@@ -273,68 +291,7 @@ a:not(.nav-link):not(.navbar-brand):not(.btn):not(.badge):not(.project-row) {
 }
 .about-side .contact a b {
   color: var(--global-text-color);
-  font-weight: 500;
-}
-
-/* ── Projects — ledger list ───────────────────────────────────────────────── */
-
-.projects {
-  margin-top: 1.5rem;
-}
-
-a.project-row {
-  display: flex;
-  align-items: baseline;
-  gap: 1.2rem;
-  padding: 0.85rem 0;
-  border-top: 1px solid var(--global-divider-color);
-  color: var(--global-text-color);
-  text-decoration: none;
-  transition: color 0.2s ease;
-  border-bottom: 0 !important;
-
-  &:first-child {
-    border-top: 0;
-  }
-
-  &:hover {
-    color: var(--global-theme-color);
-
-    .project-index {
-      color: var(--global-theme-color);
-    }
-  }
-}
-
-.project-index {
-  font-family: var(--font-mono);
-  font-size: var(--font-size-label);
-  letter-spacing: 0.06em;
-  color: var(--global-text-color-light);
-  min-width: 2rem;
-  flex-shrink: 0;
-  transition: color 0.2s ease;
-}
-
-.project-body {
-  display: flex;
-  flex-direction: column;
-  gap: 0.15rem;
-}
-
-.project-title {
-  font-family: var(--font-display);
-  font-size: 1.1rem;
-  font-weight: 600;
-  letter-spacing: -0.015em;
-  line-height: 1.3;
-}
-
-.project-meta {
-  font-family: var(--font-mono);
-  font-size: 0.88rem;
-  letter-spacing: 0.02em;
-  color: var(--global-text-color-light);
+  font-weight: var(--fw-regular);
 }
 
 /* ── Publications & talks — ledger, hairlines, no boxes ───────────────────── */
@@ -343,9 +300,6 @@ a.project-row {
   margin-top: 1.5rem;
 }
 .talks h2.year {
-  font-family: var(--font-mono);
-  font-size: var(--font-size-label);
-  font-weight: 500;
   letter-spacing: 0.1em;
   color: var(--global-text-color-light);
   border-bottom: 0;
@@ -363,31 +317,19 @@ a.project-row {
   padding: 0.55rem 0 1.25rem;
   margin: 0;
 }
-/* Paper and talk titles — Source Serif 4, regular weight, optical sizing on. */
+/* Paper and talk titles — same grotesk, lead size, regular weight: size and
+   ink carry the hierarchy, bold stays with the section heads. */
 .talk-title {
-  font-family: var(--font-serif);
-  font-optical-sizing: auto;
-  font-size: 1.2rem;
-  font-weight: 400;
-  letter-spacing: -0.005em;
-  line-height: 1.38;
+  font-family: var(--font-display);
+  font-size: var(--fs-lead);
+  font-weight: var(--fw-regular);
+  letter-spacing: -0.015em;
+  line-height: 1.35;
   color: var(--global-text-color);
-  margin-bottom: 0.4rem;
-}
-/* CV publications section — same treatment. Bootstrap's .font-weight-bold
-   utility on the markup sets the weight with !important, so match it here. */
-#publications + .card h6 {
-  font-family: var(--font-serif);
-  letter-spacing: 0;
-}
-#publications + .card h6.title {
-  font-size: 1.15rem;
-  font-weight: 400 !important;
-  line-height: 1.38;
+  margin-bottom: 0.35rem;
 }
 
 .talk-meta {
-  font-size: 0.97rem;
   color: var(--global-text-color-light);
   display: flex;
   align-items: baseline;
@@ -395,26 +337,34 @@ a.project-row {
   flex-wrap: wrap;
   margin: 0;
 }
+/* Talk metadata — labels */
 .talk-venue {
   font-family: var(--font-mono);
-  font-size: 0.88rem;
+  font-size: var(--fs-label);
   letter-spacing: 0.02em;
   color: var(--global-text-color-light);
 }
-/* Publication metadata — a publication entry is a citation, so authors and
-   links take the serif too, with no sans tracking. Talk metadata keeps the
-   grotesk: it is labels, not a citation. */
+/* Publication metadata — a citation line, body size */
 .talks--pub .talk-venue {
-  font-family: var(--font-serif);
-  font-size: 0.98rem;
-  letter-spacing: 0;
+  font-size: var(--fs-body);
+  letter-spacing: -0.01em;
   line-height: 1.5;
 }
-.talks--pub .talk-venue .me {
-  font-weight: 600;
+.talks--pub em {
+  font-style: normal;
 }
 .talks--pub .pub-status {
-  font-style: italic;
+  color: var(--global-text-color-light);
+}
+.talk-venue a,
+.talk-venue .me {
+  color: var(--global-text-color);
+}
+.talk-venue .me {
+  font-weight: var(--fw-bold);
+}
+.talk-venue a:hover {
+  color: var(--global-theme-color);
 }
 
 /* Home page — selected publications under the bio */
@@ -431,13 +381,14 @@ a.project-row {
   gap: 0.5rem;
   margin-top: 0;
 }
-.home-pubs-head a {
+.post .home-pubs-head a {
   color: inherit;
+  border-bottom: 0 !important;
 }
 .home-pubs-head a.home-pubs-all {
   font-family: var(--font-mono);
-  font-size: var(--font-size-label);
-  font-weight: 400;
+  font-size: var(--fs-label);
+  font-weight: var(--fw-regular);
   letter-spacing: 0.02em;
   color: var(--global-text-color-light);
 }
@@ -447,17 +398,8 @@ a.project-row {
 .talks--selected {
   margin-top: 0.6rem;
 }
-.talk-venue a {
-  color: var(--global-text-color);
-}
-.talk-venue .me {
-  color: var(--global-text-color);
-}
-.talk-venue a:hover {
-  color: var(--global-theme-color);
-}
 
-/* POSTER / ORAL — thin outline mono tag */
+/* POSTER / ORAL — thin outline label */
 .talk-type.badge {
   background: transparent !important;
   box-shadow: none !important;
@@ -465,19 +407,19 @@ a.project-row {
   border: 1px solid var(--global-divider-color);
   border-radius: 0;
   font-family: var(--font-mono);
-  font-size: 0.7rem;
-  font-weight: 400;
+  font-size: var(--fs-label);
+  font-weight: var(--fw-regular);
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  padding: 0.12rem 0.5rem;
+  padding: 0.05rem 0.45rem;
 }
 
-/* Award — cobalt micro-label */
+/* Award — cobalt label */
 .talk-award {
   font-family: var(--font-mono);
-  font-size: var(--font-size-label);
+  font-size: var(--fs-label);
   letter-spacing: 0.03em;
-  font-weight: 400;
+  font-weight: var(--fw-regular);
   color: var(--global-theme-color);
 }
 
@@ -487,20 +429,19 @@ a.project-row {
 .talk-photo img {
   width: 100%;
   max-width: 460px;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
   border-radius: 2px;
   border: 1px solid var(--global-divider-color);
   display: block;
 }
 
-/* ── Gallery — feature + stacked layout, hairline year markers ──────────────── */
+/* ── Gallery — two equal columns, every photo cropped to 3:2 ──────────────── */
 
 .gallery {
   margin-top: 1.6rem;
 }
 .gallery h2.year {
-  font-family: var(--font-mono);
-  font-size: var(--font-size-label);
-  font-weight: 500;
   letter-spacing: 0.1em;
   color: var(--global-text-color-light);
   margin: 1.8rem 0 1rem;
@@ -515,260 +456,131 @@ a.project-row {
 .gallery-row {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 1rem;
+  column-gap: 1rem;
+  row-gap: 1.4rem;
   margin-bottom: 0.5rem;
 }
 .gallery-item {
   margin: 0;
 }
+.gallery-item.feature {
+  grid-row: auto;
+}
 .gallery-item img {
   width: 100%;
-  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  object-position: center 35%;
   border-radius: 2px;
   border: 1px solid var(--global-divider-color);
   display: block;
 }
-.gallery-item.feature {
-  grid-row: span 2;
-}
 .gallery-caption {
   margin-top: 0.5rem;
   font-family: var(--font-mono);
-  font-size: var(--font-size-label);
+  font-size: var(--fs-label);
   letter-spacing: 0.01em;
   color: var(--global-text-color-light);
   line-height: 1.5;
 }
 
-/* ── Publication badges (jekyll-scholar, if used) ─────────────────────────── */
+/* ── Badges ───────────────────────────────────────────────────────────────── */
 
 .badge {
   font-family: var(--font-mono);
-  font-size: var(--font-size-label);
+  font-size: var(--fs-label);
   letter-spacing: 0.06em;
-  font-weight: 400;
+  font-weight: var(--fw-regular);
   text-transform: uppercase;
 }
 
-/* ── Social icons in footer ───────────────────────────────────────────────── */
+/* ── CV — ledger: date label column + entry column, hairline rows ─────────── */
 
-.social a {
-  transition:
-    opacity 0.2s ease,
-    transform 0.2s ease;
-  display: inline-block;
-
-  &:hover {
-    opacity: 0.65;
-    transform: translateY(-2px);
-  }
+.cv-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
 }
-
-/* ── CV — editorial timeline, hairlines, no boxes ─────────────────────────── */
-
-.cv {
-  margin-top: 2.5rem;
-}
-.cv .card {
-  border: 0 !important;
-  box-shadow: none !important;
-  background: transparent !important;
-  padding: 0 !important;
-  margin: 0 0 2.75rem 0 !important;
-}
-.cv .card-title {
-  font-family: var(--font-display);
-  font-size: 1.5rem;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  margin: 0 0 1.25rem 0;
-  padding-bottom: 0.5rem;
-  border-bottom: 1px solid var(--global-divider-color);
-}
-.cv .list-group-item {
-  background: transparent;
-  border: 0;
-  padding: 0;
-  margin-bottom: 1.6rem;
-}
-.cv .list-group-item:not(:last-child) {
-  padding-bottom: 1.6rem;
-  border-bottom: 1px solid var(--global-divider-color);
-}
-.cv .date-column {
-  text-align: left !important;
-}
-.cv .card .list-group-item .date-column .badge {
-  display: inline-block;
-  background: transparent !important;
-  box-shadow: none !important;
-  border-radius: 0 !important;
+.cv-pdf {
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
   color: var(--global-text-color-light) !important;
-  font-family: var(--font-mono);
-  font-size: var(--font-size-label);
-  font-weight: 400 !important;
+}
+.cv-pdf:hover {
+  color: var(--global-theme-color) !important;
+}
+
+.cv-ledger {
+  margin-top: 1rem;
+}
+.cv-section {
+  margin-top: 2.6rem;
+}
+.post h2.cv-head {
+  margin: 0 0 0.6rem;
+}
+.cv-row {
+  display: grid;
+  grid-template-columns: 10rem 1fr;
+  column-gap: 1.5rem;
+  padding: 0.9rem 0 1rem;
+  border-top: 1px solid var(--global-divider-color);
+}
+.cv-date {
   letter-spacing: 0.04em;
-  text-transform: none !important;
-  padding: 0.2rem 0 0 0 !important;
-  text-align: left;
-  white-space: nowrap;
+  color: var(--global-text-color-light);
+  padding-top: 0.2rem;
+  font-variant-numeric: tabular-nums;
 }
-.cv .date-column .table-cv {
-  margin: 0;
+.cv-title {
+  font-weight: var(--fw-bold);
+  line-height: 1.45;
 }
-.cv .col-md-10 h6 {
-  margin-left: 0 !important;
-  font-family: var(--font-body);
-  font-size: 0.95rem;
-  font-weight: 400;
-  color: var(--global-text-color);
-  line-height: 1.5;
-  margin-bottom: 0.12rem;
+.post .cv-title a {
+  border-bottom: 0 !important;
 }
-.cv .col-md-10 h6.title {
-  font-family: var(--font-display);
-  font-size: 1.12rem;
-  font-weight: 700;
-  letter-spacing: -0.015em;
-  line-height: 1.3;
+.cv-org,
+.cv-line {
+  line-height: 1.55;
+}
+.cv-muted,
+.cv-sep {
+  color: var(--global-text-color-light);
+}
+.cv-org .me {
+  font-weight: var(--fw-bold);
+}
+.cv-points {
+  list-style: none;
+  margin: 0.45rem 0 0;
+  padding-left: 1em;
+}
+.cv-points > li {
+  position: relative;
+  line-height: 1.6;
   margin-bottom: 0.2rem;
 }
-.cv .title a {
-  color: var(--global-text-color);
-  &:hover {
-    color: var(--global-theme-color);
-  }
-}
-.cv .col-md-10 h6[style*="italic"] {
-  color: var(--global-text-color-light);
-}
-.cv .items {
-  list-style: none;
-  margin: 0.55rem 0 0 0;
-  padding-left: 1rem;
-}
-.cv .items > li {
-  position: relative;
-  margin-bottom: 0.25rem;
-  line-height: 1.6;
-}
-.cv .items > li::before {
-  content: "·";
+.cv-points > li::before {
+  content: "–";
   position: absolute;
-  left: -1rem;
+  left: -1em;
   color: var(--global-text-color-light);
 }
-.cv .items .item {
-  font-family: var(--font-body);
-  font-size: 0.95rem;
-  color: var(--global-text-color);
-}
-.cv .items-inline {
-  padding-left: 0;
-  margin-top: 0.45rem;
-}
-.cv .items-inline > li {
-  display: inline;
-  margin: 0;
-}
-.cv .items-inline > li::before {
-  content: none;
-}
-.cv .items-inline > li:not(:last-child)::after {
-  content: " · ";
-  color: var(--global-text-color-light);
-}
-.cv .list-group-category {
-  font-family: var(--font-mono);
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  font-size: var(--font-size-label);
-  color: var(--global-text-color-light) !important;
-}
-.cv .list-group-category-icon {
-  color: var(--global-text-color-light) !important;
-}
-.cv .list-group-name b {
-  font-weight: 500;
-}
-.cv i.iconinstitution,
-.cv i.icondepartment,
-.cv i.iconlocation {
-  display: none;
-}
-.cv .col-md-10 table.institution {
-  margin-left: 0 !important;
-}
-.cv .list-group-item .row > div:first-child {
-  min-width: 155px;
-  flex: 0 0 155px;
-  width: 155px !important;
-  padding-right: 1.8rem !important;
-}
 
-/* Thesis / CV item links — visible in both themes */
-.cv .items a {
-  color: var(--global-theme-color) !important;
-  border-bottom: 0 !important;
-  text-decoration: underline;
-  text-decoration-color: var(--global-theme-color);
-  text-underline-offset: 2px;
-  transition: opacity 0.2s ease;
-}
-.cv .items a:hover {
-  opacity: 0.75;
-}
-
-/* ── Publications — body text size ─────────────────────────────────────────── */
-.publications ol.bibliography li {
-  font-size: 1.05rem;
-  line-height: 1.7;
-}
-.publications .title {
-  font-size: 1.1rem;
-}
-.publications .author,
-.publications .periodical,
-.publications .links {
-  font-size: 1rem;
-}
-
-.post-title .float-right {
-  color: var(--global-text-color);
-  &:hover {
-    color: var(--global-theme-color);
-  }
-}
-
-/* ── Footer — quiet, hairline divider ─────────────────────────────────────── */
+/* ── Footer — quiet, flush left like everything else ──────────────────────── */
 
 footer.sticky-bottom,
 footer.fixed-bottom {
   background-color: transparent;
   border-top: 1px solid var(--global-divider-color);
 }
-footer .container {
+footer.sticky-bottom .container,
+footer.fixed-bottom .container {
   font-family: var(--font-mono);
-  font-size: var(--font-size-label);
+  font-size: var(--fs-label);
   letter-spacing: 0.02em;
   color: var(--global-text-color-light);
-  text-align: center;
-}
-footer .container a {
-  color: var(--global-text-color);
-  border-bottom: 1px solid var(--accent-soft);
-  transition:
-    color 0.2s ease,
-    border-color 0.2s ease;
-}
-footer .container a:hover {
-  color: var(--global-theme-color);
-  border-color: var(--global-theme-color);
-}
-
-/* ── Global font size bump ────────────────────────────────────────────────── */
-html {
-  font-size: 17px;
+  text-align: left;
 }
 
 /* now playing widget — hide on mobile (fixed horizontal SVG layout) */
@@ -792,13 +604,17 @@ html {
   .gallery-row {
     grid-template-columns: 1fr;
   }
-  .gallery-item.feature {
-    grid-row: span 1;
-  }
   .masthead .headline {
-    font-size: 2.3rem;
+    font-size: var(--fs-title);
   }
   .post-title {
-    font-size: 1.9rem;
+    font-size: 2rem;
+  }
+  .cv-row {
+    grid-template-columns: 1fr;
+    row-gap: 0.2rem;
+  }
+  .cv-date {
+    padding-top: 0;
   }
 }

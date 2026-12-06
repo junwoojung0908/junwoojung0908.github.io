@@ -9,8 +9,7 @@ last_name: Jung
 email: gguby@kaist.ac.kr
 description: > # the ">" symbol means to ignore newlines until "footer_text:"
   Physics undergraduate at KAIST working on neutral-atom quantum computing — experiment, theory, and the interface between them.
-footer_text: >
-  Powered by <a href="https://jekyllrb.com/" target="_blank">Jekyll</a> with <a href="https://github.com/alshedivat/al-folio">al-folio</a> theme.
+footer_text: # left empty: the footer shows only the copyright line
 keywords: quantum information, quantum computing, Rydberg atoms, resource theory, many-body physics
 lang: en # the language of your site (for example: en, fr, cn, ru, etc.)
 icon: "⚛️" # the emoji used as the favicon (alternatively, provide image name in /assets/img/)
