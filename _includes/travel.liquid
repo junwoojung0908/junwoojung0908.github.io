@@ -1,0 +1,81 @@
+{%- comment -%}
+  Travel page: a bare dot map (no basemap) over a departures board.
+  Data: _data/travel.yml. Map is an equirectangular plot clipped to
+  lon -15..160, lat 0..62; home (Daejeon) is the open ring.
+{%- endcomment -%}
+{%- assign trips = site.data.travel -%}
+{%- assign far = trips | sort: 'km' | last -%}
+{%- assign W = 900 -%}{%- assign H = 340 -%}
+{%- assign lon0 = -15 -%}{%- assign lonspan = 175.0 -%}
+{%- assign lat1 = 64 -%}{%- assign latspan = 66.0 -%}
+
+<p class="travel-summary">
+  <span>{{ trips.size }} trips</span><span class="cv-sep"> · </span><span>farthest {{ far.km | divided_by: 1000.0 | round: 1 }}k km from Daejeon</span>
+</p>
+
+<figure class="travel-map">
+  <svg viewBox="0 0 {{ W }} {{ H }}" role="img" aria-label="Places visited, plotted by longitude and latitude">
+    <g class="tm-grid">
+      {%- for lon in (0..5) -%}
+        {%- assign L = lon | times: 30 -%}
+        {%- assign x = L | minus: lon0 | times: W | divided_by: lonspan -%}
+        <line x1="{{ x }}" y1="0" x2="{{ x }}" y2="{{ H }}" />
+        <text class="tm-axis" x="{{ x | plus: 4 }}" y="{{ H | minus: 4 }}">{% if L == 0 %}0°{% else %}{{ L }}°E{% endif %}</text>
+      {%- endfor -%}
+      {%- for la in (0..2) -%}
+        {%- assign A = la | times: 30 -%}
+        {%- assign y = lat1 | minus: A | times: H | divided_by: latspan -%}
+        <line x1="0" y1="{{ y }}" x2="{{ W }}" y2="{{ y }}" />
+        <text class="tm-axis" x="4" y="{{ y | minus: 4 }}">{% if A == 0 %}0°{% else %}{{ A }}°N{% endif %}</text>
+      {%- endfor -%}
+    </g>
+    {%- assign labelled = '' -%}
+    {%- for t in trips -%}
+      {%- for c in t.cities -%}
+        {%- assign x = c.lon | minus: lon0 | times: W | divided_by: lonspan -%}
+        {%- assign y = lat1 | minus: c.lat | times: H | divided_by: latspan -%}
+        <circle class="tm-dot" cx="{{ x | round: 1 }}" cy="{{ y | round: 1 }}" r="4"><title>{{ c.name }}</title></circle>
+      {%- endfor -%}
+      {%- unless labelled contains t.code -%}
+        {%- assign c = t.cities | first -%}
+        {%- assign x = c.lon | minus: lon0 | times: W | divided_by: lonspan | plus: 8 -%}
+        {%- assign y = lat1 | minus: c.lat | times: H | divided_by: latspan | minus: 8 -%}
+        <text class="tm-code" x="{{ x | round: 1 }}" y="{{ y | round: 1 }}">{{ t.code }}</text>
+        {%- assign labelled = labelled | append: t.code | append: ',' -%}
+      {%- endunless -%}
+    {%- endfor -%}
+    {%- assign hx = 127.38 | minus: lon0 | times: W | divided_by: lonspan -%}
+    {%- assign hy = lat1 | minus: 36.35 | times: H | divided_by: latspan -%}
+    <circle class="tm-home" cx="{{ hx | round: 1 }}" cy="{{ hy | round: 1 }}" r="7"><title>Daejeon</title></circle>
+    <text class="tm-code tm-home-label" x="{{ hx | minus: 10 | round: 1 }}" y="{{ hy | plus: 22 | round: 1 }}">DJN</text>
+  </svg>
+</figure>
+
+<div class="board" role="table" aria-label="Trips">
+  <div class="board-row board-head" role="row">
+    <span role="columnheader">Date</span>
+    <span role="columnheader">To</span>
+    <span role="columnheader">Destination</span>
+    <span role="columnheader" class="board-num">Stay</span>
+    <span role="columnheader" class="board-num">Km</span>
+  </div>
+  {%- for t in trips -%}
+    {%- capture cells -%}
+      <span class="board-date">{{ t.date }}</span>
+      <span class="board-code">{{ t.code }}</span>
+      <span class="board-dest">{{ t.title }}{% if t.note %}<span class="board-note">{{ t.note }}</span>{% endif %}</span>
+      <span class="board-num">{{ t.stay }}</span>
+      <span class="board-num">{{ t.km }}</span>
+    {%- endcapture -%}
+    {%- if t.photo %}
+      <details class="board-trip">
+        <summary class="board-row" role="row">{{ cells }}</summary>
+        <div class="board-photo duotone">
+          <img src="{{ '/assets/img/travel/' | append: t.photo | relative_url }}" alt="{{ t.title }}" loading="lazy">
+        </div>
+      </details>
+    {%- else %}
+      <div class="board-row" role="row">{{ cells }}</div>
+    {%- endif -%}
+  {%- endfor %}
+</div>
