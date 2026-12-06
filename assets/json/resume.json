@@ -18,12 +18,16 @@
   },
   "interests": [
     {
-      "name": "Neutral-atom quantum computing",
-      "keywords": ["Analog quantum optimization (MIS/QUBO)", "Quantum benchmarking and performance analysis"]
+      "name": "Neutral-atom quantum hardware",
+      "keywords": ["Noise and decoherence in Rydberg devices", "Benchmarking analog quantum optimization", "Hamming-distance dynamics of annealing"]
+    },
+    {
+      "name": "Theory–experiment interface",
+      "keywords": ["Experiment-motivated models of device dynamics, tested against hardware data"]
     },
     {
       "name": "Quantum information theory",
-      "keywords": ["Quantum resource theories (thermodynamics/asymmetry)"]
+      "keywords": ["Quantum resource theories (thermodynamics, asymmetry)"]
     }
   ],
   "education": [

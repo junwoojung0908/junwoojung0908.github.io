@@ -17,8 +17,8 @@ selected_papers: true
 social: true
 ---
 
-I'm a physics undergraduate at **KAIST**, working on neutral-atom quantum computing in <a href="http://qcl.kaist.ac.kr" target="_blank">Prof. Jaewook Ahn's group</a>.
+I'm a physics senior at **KAIST** (graduating 2027) and have done research continuously since my first year, mostly in <a href="http://qcl.kaist.ac.kr" target="_blank">Prof. Jaewook Ahn's group</a> on Rydberg-atom arrays.
 
-What I find interesting is not whether a quantum device solves a problem, but what it is actually doing while it does. Rydberg-atom optimization is a good place to ask that: the same hardware that returns a good answer also leaves behind structure in how excitations distribute, how noise degrades the run, and how many shots it takes to get there — and that structure says more about the physics than the final energy does.
+My interest is experiment-motivated theory: what quantum hardware is actually doing beneath its final answer. A Rydberg annealer that returns a good solution also leaves a record of how far its samples sit from the optimum, how decay and dephasing each wear down the run, and how many shots it takes. I try to turn that record into models simple enough to compute and close enough to the device to be tested against it.
 
-Alongside this, I spent six months at **NTU Singapore** in <a href="https://www.nellyng.com" target="_blank">Prof. Nelly Ng's group (The inQlings)</a>, working on quantum resource theory — which state transformations physical constraints allow, and what that costs thermodynamically.
+Along the way I've worked on quantum thermodynamics and resource theory in <a href="https://www.nellyng.com" target="_blank">Prof. Nelly Ng's group</a> at **NTU Singapore**, and on entanglement signatures of chiral topological phases in Prof. Gil Young Cho's group at KAIST.
