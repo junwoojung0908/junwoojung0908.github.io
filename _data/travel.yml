@@ -1,76 +1,27 @@
-# Trips shown on the "outside the lab" page, newest first.
-#
-#   code:     three-letter code shown on the board (airport/city code)
-#   title:    destination line on the board
-#   date:     label in the DATE column (MM.YYYY)
-#   stay:     length of stay, free text ("—" if unknown)
-#   km:       great-circle distance from Daejeon to the farthest stop, rounded to 50 km
-#   cities:   every stop, each with lat/lon for the map; the first one carries the code label
-#   photo:    optional, file in assets/img/travel/ (cropped 3:2); shown in duotone
-#   note:     optional one-line note
-
-- code: TYO
-  title: Tokyo
+# Trips on the "outside the lab" page, newest first.
+#   title:  places, joined with " · "
+#   date:   "MM.YYYY", or "YYYY" when the month is unknown (quote it)
+#   note:   optional, one short line
+#   photo:  optional, a file in assets/img/travel/ (3:2 crop);
+#           shown on hover and opened on click
+- title: Tokyo
   date: "01.2026"
-  stay: 4 days
-  km: 1100
   note: CAMPUS Asia Plus symposium at Institute of Science Tokyo
-  cities:
-    - { name: Tokyo, lat: 35.68, lon: 139.76 }
 
-- code: MAD
-  title: Berlin · Prague · Munich · Salzburg · Madrid · Mallorca
-  date: "2025"
-  stay: —
-  km: 10150
-  cities:
-    - { name: Madrid, lat: 40.42, lon: -3.70 }
-    - { name: Berlin, lat: 52.52, lon: 13.40 }
-    - { name: Prague, lat: 50.08, lon: 14.44 }
-    - { name: Munich, lat: 48.14, lon: 11.58 }
-    - { name: Salzburg, lat: 47.81, lon: 13.06 }
-    - { name: Innsbruck, lat: 47.27, lon: 11.40 }
-    - { name: Zurich, lat: 47.37, lon: 8.54 }
-    - { name: Barcelona, lat: 41.39, lon: 2.17 }
-    - { name: Mallorca, lat: 39.57, lon: 2.65 }
-
-- code: CPH
-  title: Copenhagen · Bornholm · Malmö
+- title: Copenhagen · Bornholm · Malmö
   date: "08.2025"
-  stay: 25 days
-  km: 8050
   note: DTU summer school
-  cities:
-    - { name: Copenhagen, lat: 55.68, lon: 12.57 }
-    - { name: Bornholm, lat: 55.10, lon: 14.70 }
-    - { name: Malmö, lat: 55.60, lon: 13.00 }
 
-- code: TYO
-  title: Tokyo
+- title: Berlin · Prague · Munich · Salzburg · Madrid · Mallorca
+  date: "2025"
+
+- title: Tokyo
   date: "02.2025"
-  stay: 2 days
-  km: 1100
-  cities:
-    - { name: Tokyo, lat: 35.68, lon: 139.76 }
 
-- code: SIN
-  title: Singapore · Penang · Kuala Lumpur · Kota Kinabalu · Bintan
+- title: Singapore · Penang · Kuala Lumpur · Kota Kinabalu · Bintan
   date: "08.2024"
-  stay: 5 months
-  km: 4600
   note: Exchange semester at NTU
-  cities:
-    - { name: Singapore, lat: 1.35, lon: 103.82 }
-    - { name: Penang, lat: 5.41, lon: 100.33 }
-    - { name: Kuala Lumpur, lat: 3.14, lon: 101.69 }
-    - { name: Kota Kinabalu, lat: 5.98, lon: 116.07 }
-    - { name: Bintan, lat: 1.07, lon: 104.50 }
 
-- code: HKG
-  title: Hong Kong
+- title: Hong Kong
   date: "01.2023"
-  stay: 3 days
-  km: 2000
   note: KSA school exchange
-  cities:
-    - { name: Hong Kong, lat: 22.32, lon: 114.17 }
