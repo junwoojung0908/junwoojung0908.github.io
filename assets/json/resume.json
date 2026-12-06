@@ -18,12 +18,12 @@
   },
   "interests": [
     {
-      "name": "Neutral-atom quantum hardware",
-      "keywords": ["Noise and decoherence in Rydberg devices", "Benchmarking analog quantum optimization", "Hamming-distance dynamics of annealing"]
+      "name": "Controllable quantum many-body systems",
+      "keywords": ["Rydberg-atom arrays", "Dynamics under engineered interactions", "Noise and decoherence in real devices"]
     },
     {
       "name": "Theory–experiment interface",
-      "keywords": ["Experiment-motivated models of device dynamics, tested against hardware data"]
+      "keywords": ["Experiment-motivated theory, checked against hardware data"]
     },
     {
       "name": "Quantum information theory",
