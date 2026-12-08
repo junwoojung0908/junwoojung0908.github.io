@@ -15,9 +15,14 @@
       {%- unless forloop.first %}</ol>{% endunless %}
       <h2 class="trips-year">{{ year }}</h2>
       <ol class="trips-list">
-      {%- assign last_year = year -%}
+        {%- assign last_year = year -%}
     {%- endif %}
-    <li class="trip{% if t.photo %} has-photo{% endif %}"{% if t.photo %} data-photo="{{ '/assets/img/travel/' | append: t.photo | relative_url }}" tabindex="0" role="button" aria-expanded="false"{% endif %}>
+    <li
+      class="trip{% if t.photo %} has-photo{% endif %}"
+      {% if t.photo %}
+        data-photo="{{ '/assets/img/travel/' | append: t.photo | relative_url }}" tabindex="0" role="button" aria-expanded="false"
+      {% endif %}
+    >
       <span class="trip-month">{{ month }}</span>
       <span class="trip-place">{{ t.title }}</span>
       <span class="trip-note">{{ t.note }}</span>
@@ -42,7 +47,10 @@
       };
       row.addEventListener('click', toggle);
       row.addEventListener('keydown', function (e) {
-        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); }
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          toggle();
+        }
       });
       if (!fine) return;
       row.addEventListener('mouseenter', function () {
@@ -53,7 +61,9 @@
       row.addEventListener('mousemove', function (e) {
         float.style.transform = 'translate(' + (e.clientX + 24) + 'px,' + (e.clientY - 90) + 'px)';
       });
-      row.addEventListener('mouseleave', function () { float.classList.remove('is-on'); });
+      row.addEventListener('mouseleave', function () {
+        float.classList.remove('is-on');
+      });
     });
   })();
 </script>
