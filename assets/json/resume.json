@@ -71,7 +71,7 @@
       "endDate": "",
       "highlights": [
         "Hands-on lab work on the Rydberg-atom experiment: operated and tuned servo/PID frequency locks for 780 nm and 820 nm lasers (adjusting laser current and voltage to acquire and hold lock), free-space beam alignment, and fiber coupling.",
-        "Developed an approximation-ratio-resolved shots-to-solution framework, STS(r); on QuEra Aquila (King's-lattice MIS, N = 30–125), annealing consistently beat an excitation-matched random baseline.",
+        "Developed an approximation-ratio-resolved shots-to-solution framework, STS(r); on QuEra Aquila (King's-lattice MIS, N = 30–125), annealing consistently beat an excitation-matched random baseline (Physical Review Research, accepted).",
         "Developed a deterministic error-mitigation (DEM) protocol using a binomial Hamming-shell noise model; on Pasqal Fresnel data, identified a quantum–classical crossover near N ≈ 13.",
         "Studying Hamming-distance dynamics of Rydberg annealing (manuscript in preparation)."
       ]
@@ -167,10 +167,10 @@
     },
     {
       "name": "Shots-to-Approximate-Solution Scaling in Neutral-Atom Quantum Optimization",
-      "publisher": "arXiv preprint",
+      "publisher": "Physical Review Research (accepted)",
       "releaseDate": "2026-08",
       "url": "https://arxiv.org/abs/2608.12858",
-      "summary": "J. Jung and J. Ahn. arXiv:2608.12858"
+      "summary": "J. Jung and J. Ahn. Physical Review Research (accepted); arXiv:2608.12858"
     },
     {
       "name": "Quantum-Enhanced Deterministic Inference of k-Independent Set Instances on Neutral Atom Arrays",
