@@ -19,8 +19,8 @@
   year: 2026
   venue: Physical Review Research
   status: accepted
-  link_text: arXiv:2608.12858
-  link: https://arxiv.org/abs/2608.12858
+  link_text: DOI
+  link: https://doi.org/10.1103/p5jl-s6tc
   selected: true
 
 - title: Quantum-Enhanced Deterministic Inference of k-Independent Set Instances on Neutral Atom Arrays
