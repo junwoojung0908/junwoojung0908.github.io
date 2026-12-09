@@ -3,11 +3,6 @@
 # status: shown instead of a link when there is no link yet (e.g. in preparation).
 # selected: true → also listed on the home page.
 
-- title: "Beyond Energy: Hamming-Distance Dynamics in Rydberg Quantum Annealing"
-  authors: Junwoo Jung and J. Ahn
-  year: 2026
-  status: in preparation
-
 - title: "Decay versus dephasing in Rydberg analog optimization: the exchange rate depends on the readout"
   authors: S. Kim, M. Kim, and Junwoo Jung
   year: 2026

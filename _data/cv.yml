@@ -51,10 +51,6 @@
 - title: Publications
   type: time_table
   contents:
-    - title: "Beyond Energy&#58; Hamming-Distance Dynamics in Rydberg Quantum Annealing"
-      year: 2026
-      description:
-        - J. Jung and J. Ahn. In preparation
     - title: "Decay versus dephasing in Rydberg analog optimization&#58; the exchange rate depends on the readout"
       year: 2026
       description:
