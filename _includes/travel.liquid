@@ -27,6 +27,14 @@
     var panelOf = function (btn) {
       return btn.closest('.trip').querySelector(':scope > .trip-photos[data-i="' + btn.dataset.i + '"]');
     };
+    // each photo's own shape (width / height) drives the row layout in CSS
+    document.querySelectorAll('.trip-photos img').forEach(function (img) {
+      var fit = function () {
+        img.parentNode.style.setProperty('--a', (img.naturalWidth / img.naturalHeight).toFixed(3));
+      };
+      if (img.complete && img.naturalWidth) fit();
+      else img.addEventListener('load', fit);
+    });
     var close = function (btn) {
       btn.classList.remove('is-open');
       btn.setAttribute('aria-expanded', 'false');

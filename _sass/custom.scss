@@ -671,28 +671,37 @@ a:not(.nav-link):not(.navbar-brand):not(.btn):not(.badge) {
   grid-column: 2 / -1;
   max-width: 44rem;
   margin: 0.8rem 0 0.6rem;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  flex-wrap: wrap;
+  align-items: flex-start;
   gap: 0.5rem;
   cursor: zoom-out;
 }
 .trips .trip-photos.is-open {
-  display: grid;
+  display: flex;
 }
 .trip-sub .trip-photos {
   margin-left: 0.9rem;
 }
-/* odd count: the first photo runs full width (1 / 1+2 / 1+2+2 …) */
-.trip-photos figure:first-child:nth-last-child(odd) {
-  grid-column: 1 / -1;
-}
+/* Photos keep their own shape (portrait or landscape, uncropped). --a is
+   width / height, set by the script once a photo loads: photos sharing a
+   row get one common height, and a photo alone stops at 27rem tall. */
 .trip-photos figure {
   margin: 0;
+  flex: var(--a, 1.5) 1 0;
+  max-width: calc(var(--a, 1.5) * 27rem);
 }
 .trip-photos img {
   width: 100%;
-  aspect-ratio: 3 / 2;
+  height: auto;
+  aspect-ratio: var(--a, 1.5);
   object-fit: cover;
   display: block;
+}
+/* odd count: the first photo gets a row to itself (1 / 1+2 / 1+2+2 …) */
+.trip-photos .trip-break {
+  flex-basis: 100%;
+  height: 0;
+  margin-top: -0.5rem;
 }
 
 /* Cursor-following preview (mouse only; hidden on touch) */
@@ -700,9 +709,8 @@ a:not(.nav-link):not(.navbar-brand):not(.btn):not(.badge) {
   position: fixed;
   left: 0;
   top: 0;
-  width: 270px;
-  aspect-ratio: 3 / 2;
-  object-fit: cover;
+  width: auto;
+  height: 180px;
   pointer-events: none;
   opacity: 0;
   transition: opacity 0.15s ease;

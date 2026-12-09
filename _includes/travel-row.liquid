@@ -35,10 +35,14 @@
   {%- for c in include.trip.places -%}
     {%- if c.photos %}
       <div class="trip-photos" data-i="{{ forloop.index0 }}">
+        {%- assign odd = c.photos.size | modulo: 2 -%}
         {%- for f in c.photos %}
           <figure>
             <img src="{{ '/assets/img/travel/' | append: f | relative_url }}" alt="{{ c.name }}" loading="lazy">
           </figure>
+          {%- if forloop.first and forloop.length > 1 and odd == 1 %}
+            <i class="trip-break"></i>
+          {%- endif -%}
         {%- endfor %}
       </div>
     {%- endif -%}

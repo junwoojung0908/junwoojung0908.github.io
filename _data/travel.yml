@@ -13,15 +13,18 @@
       photos:
         - sydney.jpg
         - sydney2.jpg
+        - sydney_me.jpg
 
 - date: "06.2026"
   places:
     - name: Fukuoka
       photos:
         - fukuoka.jpg
+        - fukuoka_me.jpg
     - name: Kumamoto
       photos:
         - kumamoto.jpg
+        - kumamoto_me.jpg
 
 - date: "01.2026"
   note: CAMPUS Asia Plus symposium at Institute of Science Tokyo
@@ -30,9 +33,11 @@
       photos:
         - tokyo2026.jpg
         - tokyo2026b.jpg
+        - tokyo2026_me.jpg
     - name: Hakone
       photos:
         - hakone.jpg
+        - hakone_me.jpg
 
 - date: "08.2025"
   note: DTU summer school
@@ -40,6 +45,7 @@
     - name: Copenhagen
       photos:
         - copenhagen.jpg
+        - copenhagen_me.jpg
   trips:
     - date: "08.2025"
       places:
@@ -58,6 +64,7 @@
     - name: Innsbruck
       photos:
         - innsbruck.jpg
+        - innsbruck_me.jpg
     - name: Salzburg
       photos:
         - salzburg.jpg
@@ -85,6 +92,7 @@
     - name: Singapore
       photos:
         - singapore.jpg
+        - singapore_me.jpg
   trips:
     - date: "09.2024"
       places:
@@ -92,16 +100,19 @@
           photos:
             - kotakinabalu.jpg
             - kotakinabalu2.jpg
+            - kotakinabalu_me.jpg
     - date: "10.2024"
       places:
         - name: Kuala Lumpur
           photos:
             - kualalumpur.jpg
             - kualalumpur2.jpg
+            - kualalumpur_me.jpg
         - name: Bintan
           photos:
             - bintan.jpg
             - bintan2.jpg
+            - bintan_me.jpg
     - date: "12.2024"
       places:
         - name: Penang
@@ -118,10 +129,16 @@
 - date: "01.2024"
   places:
     - name: Madrid
+      photos:
+        - madrid_me1.jpg
+        - madrid_me2.jpg
     - name: Mallorca
       photos:
         - mallorca.jpg
+        - mallorca_me.jpg
     - name: Barcelona
+      photos:
+        - barcelona_me.jpg
 
 - date: "01.2023"
   note: KSA school exchange
@@ -129,3 +146,4 @@
     - name: Hong Kong
       photos:
         - hongkong.jpg
+        - hongkong_me.jpg
