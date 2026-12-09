@@ -14,7 +14,9 @@
   <span class="trip-month">{{ month }}</span>
   <span class="trip-place">
     {%- for c in include.trip.places -%}
-      {%- unless forloop.first %} · {% endunless -%}
+      {%- unless forloop.first -%}
+        <span class="sep" aria-hidden="true"> · </span>
+      {%- endunless -%}
       {%- assign cover = c.photos | first -%}
       {%- if cover -%}
         <button

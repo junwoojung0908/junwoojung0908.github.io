@@ -572,6 +572,9 @@ a:not(.nav-link):not(.navbar-brand):not(.btn):not(.badge) {
 .trips {
   --trip-month: 2.8rem;
   --trip-gap: 1rem;
+  /* month + gap, spelled out: jekyll-minifier strips the spaces in
+     calc(a + b), which makes the rule invalid on the live site */
+  --trip-indent: 3.8rem;
   margin-top: 1.5rem;
 }
 .trips h2.trips-year {
@@ -632,16 +635,30 @@ a:not(.nav-link):not(.navbar-brand):not(.btn):not(.badge) {
 .trips button.city {
   cursor: pointer;
 }
+/* The ↗ is drawn, not typed: iOS shows the character as a blue emoji box. */
 .trips button.city::after {
-  content: " \2197";
-  font-size: 0.7em;
-  color: var(--global-text-color-light);
+  content: "";
+  display: inline-block;
+  width: 0.4em;
+  height: 0.4em;
+  margin-left: 0.2em;
+  vertical-align: 0.5em;
+  background: var(--global-text-color-light);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2010%2010'%20fill='none'%20stroke='%23000'%20stroke-width='1.4'%3E%3Cpath%20d='M1.5,8.5L8.5,1.5M3,1.5H8.5V7'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2010%2010'%20fill='none'%20stroke='%23000'%20stroke-width='1.4'%3E%3Cpath%20d='M1.5,8.5L8.5,1.5M3,1.5H8.5V7'/%3E%3C/svg%3E")
+    center / contain no-repeat;
 }
 .trips button.city:hover,
 .trips button.city:focus-visible,
 .trips button.city.is-open {
   color: var(--global-theme-color);
   outline: none;
+}
+.trips button.city:hover::after,
+.trips button.city:focus-visible::after,
+.trips button.city.is-open::after {
+  background: currentColor;
 }
 
 /* a long stay: its side trips hang off a thin line under it */
@@ -653,7 +670,7 @@ a:not(.nav-link):not(.navbar-brand):not(.btn):not(.badge) {
 .trip-sub::before {
   content: "";
   position: absolute;
-  left: calc(var(--trip-month) + var(--trip-gap));
+  left: var(--trip-indent);
   top: 0.35rem;
   bottom: 0.35rem;
   border-left: 1px solid var(--global-divider-color);
@@ -724,16 +741,40 @@ a:not(.nav-link):not(.navbar-brand):not(.btn):not(.badge) {
   .trips {
     --trip-month: 2.6rem;
     --trip-gap: 0.8rem;
+    --trip-indent: 3.4rem;
   }
   .trip {
     grid-template-columns: var(--trip-month) minmax(0, 1fr);
   }
+  /* places wrap as whole words with plain spacing; no dangling dots */
+  .trips .trip-place {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 0.9em;
+    row-gap: 0.1em;
+    font-size: 1.1rem;
+  }
+  .trip-sub .trip-place {
+    font-size: var(--fs-body);
+  }
+  .trips .trip-place .sep {
+    display: none;
+  }
   .trips .trip-note {
     grid-column: 2;
     text-align: left;
+    line-height: 1.45;
+    margin-top: 0.15rem;
   }
   .trips .trip-photos {
     grid-column: 1 / -1;
+  }
+  /* a side trip's photos run full width, over the stay's thin line */
+  .trip-sub .trip-photos {
+    margin-left: 0;
+    position: relative;
+    z-index: 1;
+    background: var(--global-bg-color);
   }
 }
 
