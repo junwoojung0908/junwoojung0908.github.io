@@ -1,27 +1,131 @@
-# Trips on the "outside the lab" page, newest first.
-#   title:  places, joined with " · "
-#   date:   "MM.YYYY", or "YYYY" when the month is unknown (quote it)
-#   note:   optional, one short line
-#   photo:  optional, a file in assets/img/travel/ (3:2 crop);
-#           shown on hover and opened on click
-- title: Tokyo
-  date: "01.2026"
+# Trips on the "outside the lab" page, newest first. One entry per month.
+#   date:    "MM.YYYY", or "YYYY" when the month is unknown (quote it)
+#   until:   optional end "MM.YYYY" for a long stay (shown as 08→01)
+#   note:    optional, one short line
+#   places:  list of { name, photos }; photos are files in
+#            assets/img/travel/ (3:2 crop). Each place is its own button:
+#            hover shows its first photo, click opens all of them.
+#   trips:   optional side trips taken during a long stay, oldest first;
+#            same fields, drawn nested under the stay.
+- date: "08.2026"
+  places:
+    - name: Sydney
+      photos:
+        - sydney.jpg
+        - sydney2.jpg
+
+- date: "06.2026"
+  places:
+    - name: Fukuoka
+      photos:
+        - fukuoka.jpg
+    - name: Kumamoto
+      photos:
+        - kumamoto.jpg
+
+- date: "01.2026"
   note: CAMPUS Asia Plus symposium at Institute of Science Tokyo
+  places:
+    - name: Tokyo
+      photos:
+        - tokyo2026.jpg
+        - tokyo2026b.jpg
+    - name: Hakone
+      photos:
+        - hakone.jpg
 
-- title: Copenhagen · Bornholm · Malmö
-  date: "08.2025"
+- date: "08.2025"
   note: DTU summer school
+  places:
+    - name: Copenhagen
+      photos:
+        - copenhagen.jpg
+  trips:
+    - date: "08.2025"
+      places:
+        - name: Malmö
+          photos:
+            - malmo.jpg
+        - name: Bornholm
+          photos:
+            - bornholm.jpg
 
-- title: Berlin · Prague · Munich · Salzburg · Madrid · Mallorca
-  date: "2025"
+- date: "07.2025"
+  places:
+    - name: Munich
+      photos:
+        - munich.jpg
+    - name: Innsbruck
+      photos:
+        - innsbruck.jpg
+    - name: Salzburg
+      photos:
+        - salzburg.jpg
+    - name: Prague
+      photos:
+        - prague.jpg
+    - name: Berlin
+      photos:
+        - berlin.jpg
 
-- title: Tokyo
-  date: "02.2025"
+- date: "02.2025"
+  places:
+    - name: Tokyo
+      photos:
+        - tokyo2025.jpg
+    - name: Yokohama
+      photos:
+        - yokohama1.jpg
+        - yokohama2.jpg
 
-- title: Singapore · Penang · Kuala Lumpur · Kota Kinabalu · Bintan
-  date: "08.2024"
+- date: "08.2024"
+  until: "01.2025"
   note: Exchange semester at NTU
+  places:
+    - name: Singapore
+      photos:
+        - singapore.jpg
+  trips:
+    - date: "09.2024"
+      places:
+        - name: Kota Kinabalu
+          photos:
+            - kotakinabalu.jpg
+            - kotakinabalu2.jpg
+    - date: "10.2024"
+      places:
+        - name: Kuala Lumpur
+          photos:
+            - kualalumpur.jpg
+            - kualalumpur2.jpg
+        - name: Bintan
+          photos:
+            - bintan.jpg
+            - bintan2.jpg
+    - date: "12.2024"
+      places:
+        - name: Penang
+          photos:
+            - penang.jpg
+            - penang2.jpg
 
-- title: Hong Kong
-  date: "01.2023"
+- date: "06.2024"
+  places:
+    - name: Tokyo
+      photos:
+        - tokyo2024.jpg
+
+- date: "01.2024"
+  places:
+    - name: Madrid
+    - name: Mallorca
+      photos:
+        - mallorca.jpg
+    - name: Barcelona
+
+- date: "01.2023"
   note: KSA school exchange
+  places:
+    - name: Hong Kong
+      photos:
+        - hongkong.jpg

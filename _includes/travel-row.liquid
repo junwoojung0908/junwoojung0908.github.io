@@ -1,0 +1,53 @@
+{%- comment -%}
+  One row of the travel ledger (see travel.liquid). Params: trip.
+  Every place with photos is its own button: hover previews its first photo
+  (mouse only), click / tap opens all of its photos under the row.
+  A trip with `trips:` (a long stay) lists its side trips nested below it.
+{%- endcomment -%}
+{%- assign d = include.trip.date | append: '' -%}
+{%- if d.size > 4 -%}{%- assign month = d | slice: 0, 2 -%}{%- else -%}{%- assign month = '' -%}{%- endif -%}
+{%- if include.trip.until -%}
+  {%- assign until = include.trip.until | append: '' | slice: 0, 2 -%}
+  {%- assign month = month | append: '→' | append: until -%}
+{%- endif %}
+<li class="trip{% if include.trip.trips %} is-stay{% endif %}">
+  <span class="trip-month">{{ month }}</span>
+  <span class="trip-place">
+    {%- for c in include.trip.places -%}
+      {%- unless forloop.first %} · {% endunless -%}
+      {%- assign cover = c.photos | first -%}
+      {%- if cover -%}
+        <button
+          type="button"
+          class="city"
+          data-i="{{ forloop.index0 }}"
+          data-photo="{{ '/assets/img/travel/' | append: cover | relative_url }}"
+          aria-expanded="false"
+        >
+          {{- c.name -}}
+        </button>
+      {%- else -%}
+        <span class="city">{{ c.name }}</span>
+      {%- endif -%}
+    {%- endfor -%}
+  </span>
+  <span class="trip-note">{{ include.trip.note }}</span>
+  {%- for c in include.trip.places -%}
+    {%- if c.photos %}
+      <div class="trip-photos" data-i="{{ forloop.index0 }}">
+        {%- for f in c.photos %}
+          <figure>
+            <img src="{{ '/assets/img/travel/' | append: f | relative_url }}" alt="{{ c.name }}" loading="lazy">
+          </figure>
+        {%- endfor %}
+      </div>
+    {%- endif -%}
+  {%- endfor -%}
+  {%- if include.trip.trips %}
+    <ol class="trip-sub">
+      {%- for s in include.trip.trips -%}
+        {%- include travel-row.liquid trip=s -%}
+      {%- endfor %}
+    </ol>
+  {%- endif %}
+</li>

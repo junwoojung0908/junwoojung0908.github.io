@@ -1,35 +1,20 @@
 {%- comment -%}
   Travel page: a plain year-grouped list (same rhythm as publications).
-  Data: _data/travel.yml, newest first.
-  A trip with `photo:` gets a preview that follows the cursor on hover
-  (mouse only) and opens inline on click / tap.
+  Data: _data/travel.yml, newest first; one row per month, one button per
+  place. Rows are drawn by travel-row.liquid.
 {%- endcomment -%}
 {%- assign trips = site.data.travel -%}
 {%- assign last_year = '' -%}
 <div class="trips">
   {%- for t in trips -%}
-    {%- assign d = t.date | append: '' -%}
-    {%- assign year = d | slice: -4, 4 -%}
-    {%- if d.size > 4 -%}{%- assign month = d | slice: 0, 2 -%}{%- else -%}{%- assign month = '' -%}{%- endif -%}
+    {%- assign year = t.date | append: '' | slice: -4, 4 -%}
     {%- if year != last_year -%}
       {%- unless forloop.first %}</ol>{% endunless %}
       <h2 class="trips-year">{{ year }}</h2>
       <ol class="trips-list">
         {%- assign last_year = year -%}
     {%- endif %}
-    <li
-      class="trip{% if t.photo %} has-photo{% endif %}"
-      {% if t.photo %}
-        data-photo="{{ '/assets/img/travel/' | append: t.photo | relative_url }}" tabindex="0" role="button" aria-expanded="false"
-      {% endif %}
-    >
-      <span class="trip-month">{{ month }}</span>
-      <span class="trip-place">{{ t.title }}</span>
-      <span class="trip-note">{{ t.note }}</span>
-      {%- if t.photo %}
-        <span class="trip-photo"><img src="{{ '/assets/img/travel/' | append: t.photo | relative_url }}" alt="{{ t.title }}" loading="lazy"></span>
-      {%- endif %}
-    </li>
+    {%- include travel-row.liquid trip=t -%}
     {%- if forloop.last %}</ol>{% endif -%}
   {%- endfor %}
 </div>
@@ -39,29 +24,38 @@
   (function () {
     var float = document.querySelector('.trip-float');
     var fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-    document.querySelectorAll('.trip.has-photo').forEach(function (row) {
-      var toggle = function () {
-        var open = row.classList.toggle('is-open');
-        row.setAttribute('aria-expanded', open);
-        if (open) float.classList.remove('is-on');
-      };
-      row.addEventListener('click', toggle);
-      row.addEventListener('keydown', function (e) {
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault();
-          toggle();
-        }
+    var panelOf = function (btn) {
+      return btn.closest('.trip').querySelector(':scope > .trip-photos[data-i="' + btn.dataset.i + '"]');
+    };
+    var close = function (btn) {
+      btn.classList.remove('is-open');
+      btn.setAttribute('aria-expanded', 'false');
+      panelOf(btn).classList.remove('is-open');
+    };
+    document.querySelectorAll('.trip .city[data-photo]').forEach(function (btn) {
+      var panel = panelOf(btn);
+      btn.addEventListener('click', function () {
+        var wasOpen = btn.classList.contains('is-open');
+        btn.closest('.trip-place').querySelectorAll('.city.is-open').forEach(close);
+        if (wasOpen) return;
+        btn.classList.add('is-open');
+        btn.setAttribute('aria-expanded', 'true');
+        panel.classList.add('is-open');
+        float.classList.remove('is-on');
+      });
+      panel.addEventListener('click', function () {
+        close(btn);
       });
       if (!fine) return;
-      row.addEventListener('mouseenter', function () {
-        if (row.classList.contains('is-open')) return;
-        float.src = row.dataset.photo;
+      btn.addEventListener('mouseenter', function () {
+        if (btn.classList.contains('is-open')) return;
+        float.src = btn.dataset.photo;
         float.classList.add('is-on');
       });
-      row.addEventListener('mousemove', function (e) {
+      btn.addEventListener('mousemove', function (e) {
         float.style.transform = 'translate(' + (e.clientX + 24) + 'px,' + (e.clientY - 90) + 'px)';
       });
-      row.addEventListener('mouseleave', function () {
+      btn.addEventListener('mouseleave', function () {
         float.classList.remove('is-on');
       });
     });
