@@ -5,8 +5,8 @@
 #   places:  list of { name, photos }, in the order visited; photos are
 #            files in assets/img/travel/ (any shape, shown uncropped). Each
 #            place is its own button: hover shows its first photo, click
-#            opens all of them. Side trips during a long stay are just more
-#            places on the stay's row.
+#            opens all of them. Trips taken during a long stay get their
+#            own rows like any other trip.
 - date: "08.2026"
   places:
     - name: Sydney
@@ -82,19 +82,15 @@
         - yokohama1.jpg
         - yokohama2.jpg
 
-- date: "08.2024"
-  until: "01.2025"
-  note: Exchange semester at NTU
+- date: "12.2024"
   places:
-    - name: Singapore
+    - name: Penang
       photos:
-        - singapore.jpg
-        - singapore_me.jpg
-    - name: Kota Kinabalu
-      photos:
-        - kotakinabalu.jpg
-        - kotakinabalu2.jpg
-        - kotakinabalu_me.jpg
+        - penang.jpg
+        - penang2.jpg
+
+- date: "10.2024"
+  places:
     - name: Kuala Lumpur
       photos:
         - kualalumpur.jpg
@@ -105,10 +101,23 @@
         - bintan.jpg
         - bintan2.jpg
         - bintan_me.jpg
-    - name: Penang
+
+- date: "09.2024"
+  places:
+    - name: Kota Kinabalu
       photos:
-        - penang.jpg
-        - penang2.jpg
+        - kotakinabalu.jpg
+        - kotakinabalu2.jpg
+        - kotakinabalu_me.jpg
+
+- date: "08.2024"
+  until: "01.2025"
+  note: Exchange semester at NTU
+  places:
+    - name: Singapore
+      photos:
+        - singapore.jpg
+        - singapore_me.jpg
 
 - date: "06.2024"
   places:
