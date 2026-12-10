@@ -1,4 +1,4 @@
-# Trips on the "outside the lab" page, newest first. One entry per month.
+# Trips on the "outside the lab" page, newest first. One entry per trip.
 #   date:    "MM.YYYY", or "YYYY" when the month is unknown (quote it)
 #   until:   optional end "MM.YYYY" for a long stay (shown as 08→01)
 #   note:    optional, one short line
@@ -89,6 +89,18 @@
         - penang.jpg
         - penang2.jpg
 
+- date: "12.2024"
+  places:
+    - name: Bintan
+
+- date: "10.2024"
+  places:
+    - name: Bintan
+      photos:
+        - bintan.jpg
+        - bintan2.jpg
+        - bintan_me.jpg
+
 - date: "10.2024"
   places:
     - name: Kuala Lumpur
@@ -96,13 +108,8 @@
         - kualalumpur.jpg
         - kualalumpur2.jpg
         - kualalumpur_me.jpg
-    - name: Bintan
-      photos:
-        - bintan.jpg
-        - bintan2.jpg
-        - bintan_me.jpg
 
-- date: "09.2024"
+- date: "10.2024"
   places:
     - name: Kota Kinabalu
       photos:
