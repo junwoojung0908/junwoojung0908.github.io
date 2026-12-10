@@ -1,4 +1,4 @@
-# Trips on the "outside the lab" page, newest first. One entry per trip.
+# Trips on the "outside the lab" page, newest first. One entry per month.
 #   date:    "MM.YYYY", or "YYYY" when the month is unknown (quote it)
 #   until:   optional end "MM.YYYY" for a long stay (shown as 08→01)
 #   note:    optional, one short line
@@ -6,7 +6,7 @@
 #            files in assets/img/travel/ (any shape, shown uncropped). Each
 #            place is its own button: hover shows its first photo, click
 #            opens all of them. Trips taken during a long stay get their
-#            own rows like any other trip.
+#            own month rows like any other trip.
 - date: "08.2026"
   places:
     - name: Sydney
@@ -84,32 +84,31 @@
 
 - date: "12.2024"
   places:
+    - name: Bintan
     - name: Penang
       photos:
         - penang.jpg
         - penang2.jpg
 
-- date: "12.2024"
-  places:
-    - name: Bintan
-
 - date: "10.2024"
   places:
+    - name: Johor
+      photos:
+        - johor_me1.jpg
+        - johor_me2.jpg
+        - johor_me3.jpg
+    - name: Kuala Lumpur
+      photos:
+        - kualalumpur.jpg
+        - kualalumpur2.jpg
+        - kualalumpur_me.jpg
     - name: Bintan
       photos:
         - bintan.jpg
         - bintan2.jpg
         - bintan_me.jpg
 
-- date: "10.2024"
-  places:
-    - name: Kuala Lumpur
-      photos:
-        - kualalumpur.jpg
-        - kualalumpur2.jpg
-        - kualalumpur_me.jpg
-
-- date: "10.2024"
+- date: "09.2024"
   places:
     - name: Kota Kinabalu
       photos:
