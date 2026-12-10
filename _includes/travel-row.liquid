@@ -2,7 +2,6 @@
   One row of the travel ledger (see travel.liquid). Params: trip.
   Every place with photos is its own button: hover previews its first photo
   (mouse only), click / tap opens all of its photos under the row.
-  A trip with `trips:` (a long stay) lists its side trips nested below it.
 {%- endcomment -%}
 {%- assign d = include.trip.date | append: '' -%}
 {%- if d.size > 4 -%}{%- assign month = d | slice: 0, 2 -%}{%- else -%}{%- assign month = '' -%}{%- endif -%}
@@ -10,7 +9,7 @@
   {%- assign until = include.trip.until | append: '' | slice: 0, 2 -%}
   {%- assign month = month | append: '→' | append: until -%}
 {%- endif %}
-<li class="trip{% if include.trip.trips %} is-stay{% endif %}">
+<li class="trip">
   <span class="trip-month">{{ month }}</span>
   <span class="trip-place">
     {%- for c in include.trip.places -%}
@@ -48,12 +47,5 @@
         {%- endfor %}
       </div>
     {%- endif -%}
-  {%- endfor -%}
-  {%- if include.trip.trips %}
-    <ol class="trip-sub">
-      {%- for s in include.trip.trips -%}
-        {%- include travel-row.liquid trip=s -%}
-      {%- endfor %}
-    </ol>
-  {%- endif %}
+  {%- endfor %}
 </li>

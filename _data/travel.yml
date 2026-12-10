@@ -2,11 +2,11 @@
 #   date:    "MM.YYYY", or "YYYY" when the month is unknown (quote it)
 #   until:   optional end "MM.YYYY" for a long stay (shown as 08→01)
 #   note:    optional, one short line
-#   places:  list of { name, photos }; photos are files in
-#            assets/img/travel/ (3:2 crop). Each place is its own button:
-#            hover shows its first photo, click opens all of them.
-#   trips:   optional side trips taken during a long stay, oldest first;
-#            same fields, drawn nested under the stay.
+#   places:  list of { name, photos }, in the order visited; photos are
+#            files in assets/img/travel/ (any shape, shown uncropped). Each
+#            place is its own button: hover shows its first photo, click
+#            opens all of them. Side trips during a long stay are just more
+#            places on the stay's row.
 - date: "08.2026"
   places:
     - name: Sydney
@@ -46,15 +46,12 @@
       photos:
         - copenhagen.jpg
         - copenhagen_me.jpg
-  trips:
-    - date: "08.2025"
-      places:
-        - name: Malmö
-          photos:
-            - malmo.jpg
-        - name: Bornholm
-          photos:
-            - bornholm.jpg
+    - name: Malmö
+      photos:
+        - malmo.jpg
+    - name: Bornholm
+      photos:
+        - bornholm.jpg
 
 - date: "07.2025"
   places:
@@ -93,32 +90,25 @@
       photos:
         - singapore.jpg
         - singapore_me.jpg
-  trips:
-    - date: "09.2024"
-      places:
-        - name: Kota Kinabalu
-          photos:
-            - kotakinabalu.jpg
-            - kotakinabalu2.jpg
-            - kotakinabalu_me.jpg
-    - date: "10.2024"
-      places:
-        - name: Kuala Lumpur
-          photos:
-            - kualalumpur.jpg
-            - kualalumpur2.jpg
-            - kualalumpur_me.jpg
-        - name: Bintan
-          photos:
-            - bintan.jpg
-            - bintan2.jpg
-            - bintan_me.jpg
-    - date: "12.2024"
-      places:
-        - name: Penang
-          photos:
-            - penang.jpg
-            - penang2.jpg
+    - name: Kota Kinabalu
+      photos:
+        - kotakinabalu.jpg
+        - kotakinabalu2.jpg
+        - kotakinabalu_me.jpg
+    - name: Kuala Lumpur
+      photos:
+        - kualalumpur.jpg
+        - kualalumpur2.jpg
+        - kualalumpur_me.jpg
+    - name: Bintan
+      photos:
+        - bintan.jpg
+        - bintan2.jpg
+        - bintan_me.jpg
+    - name: Penang
+      photos:
+        - penang.jpg
+        - penang2.jpg
 
 - date: "06.2024"
   places:
