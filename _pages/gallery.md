@@ -8,20 +8,29 @@ nav_order: 4
 
 <div class="gallery">
 
-  <h2 class="year">2023</h2>
+  <h2 class="year">2026</h2>
 
   <div class="gallery-row">
     <div class="gallery-item feature">
-      <img src="/assets/img/gallery/graduation.jpg" alt="KSA Graduation" loading="lazy">
-      <p class="gallery-caption">KSA Graduation · Feb 2023</p>
+      <img src="/assets/img/gallery/qisk.jpg" alt="QISK 2026" loading="lazy">
+      <p class="gallery-caption">QISK Conference · Seoul, Feb 2026</p>
     </div>
     <div class="gallery-item">
-      <img src="/assets/img/gallery/GTC.jpg" alt="KSA-Ellen Young School Exchange" loading="lazy">
-      <p class="gallery-caption">KSA × Ellen Young School Exchange · Hong Kong, Jan 2023</p>
+      <img src="/assets/img/gallery/talk_tokyo.jpg" alt="CAMPUS Asia Tokyo" loading="lazy">
+      <p class="gallery-caption">CAMPUS Asia Plus Final Symposium · Institute of Science Tokyo, Jan 2026</p>
+    </div>
+  </div>
+
+  <h2 class="year">2025</h2>
+
+  <div class="gallery-row">
+    <div class="gallery-item">
+      <img src="/assets/img/gallery/talk_kaist.jpg" alt="CAMPUS Asia KAIST" loading="lazy">
+      <p class="gallery-caption">CAMPUS Asia Joint Research Presentation · KAIST, Aug 2025</p>
     </div>
     <div class="gallery-item">
-      <img src="/assets/img/gallery/QCL.jpg" alt="QCL Group Photo" loading="lazy">
-      <p class="gallery-caption">Quantum Computing Lab · KAIST, 2023</p>
+      <img src="/assets/img/gallery/bohr.jpg" alt="Niels Bohr Institute" loading="lazy">
+      <p class="gallery-caption">Niels Bohr Institute · Copenhagen, Aug 2025</p>
     </div>
   </div>
 
@@ -42,29 +51,20 @@ nav_order: 4
     </div>
   </div>
 
-  <h2 class="year">2025</h2>
-
-  <div class="gallery-row">
-    <div class="gallery-item">
-      <img src="/assets/img/gallery/talk_kaist.jpg" alt="CAMPUS Asia KAIST" loading="lazy">
-      <p class="gallery-caption">CAMPUS Asia Joint Research Presentation · KAIST, Aug 2025</p>
-    </div>
-    <div class="gallery-item">
-      <img src="/assets/img/gallery/bohr.jpg" alt="Niels Bohr Institute" loading="lazy">
-      <p class="gallery-caption">Niels Bohr Institute · Copenhagen, Aug 2025</p>
-    </div>
-  </div>
-
-  <h2 class="year">2026</h2>
+  <h2 class="year">2023</h2>
 
   <div class="gallery-row">
     <div class="gallery-item feature">
-      <img src="/assets/img/gallery/qisk.jpg" alt="QISK 2026" loading="lazy">
-      <p class="gallery-caption">QISK Conference · Seoul, Feb 2026</p>
+      <img src="/assets/img/gallery/graduation.jpg" alt="KSA Graduation" loading="lazy">
+      <p class="gallery-caption">KSA Graduation · Feb 2023</p>
     </div>
     <div class="gallery-item">
-      <img src="/assets/img/gallery/talk_tokyo.jpg" alt="CAMPUS Asia Tokyo" loading="lazy">
-      <p class="gallery-caption">CAMPUS Asia Plus Final Symposium · Institute of Science Tokyo, Jan 2026</p>
+      <img src="/assets/img/gallery/GTC.jpg" alt="KSA-Ellen Young School Exchange" loading="lazy">
+      <p class="gallery-caption">KSA × Ellen Young School Exchange · Hong Kong, Jan 2023</p>
+    </div>
+    <div class="gallery-item">
+      <img src="/assets/img/gallery/QCL.jpg" alt="QCL Group Photo" loading="lazy">
+      <p class="gallery-caption">Quantum Computing Lab · KAIST, 2023</p>
     </div>
   </div>
 

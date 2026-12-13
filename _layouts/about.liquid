@@ -14,6 +14,9 @@ layout: default
             {% if page.headline %}
               <h1 class="headline">{{ page.headline }}</h1>
             {% endif %}
+            {% if page.tagline %}
+              <p class="tagline">{{ page.tagline }}</p>
+            {% endif %}
           </header>
         {% endif %}
         {{ content }}

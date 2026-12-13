@@ -3,7 +3,6 @@
     "name": "Junwoo Jung",
     "label": "Physics Undergraduate",
     "email": "gguby@kaist.ac.kr",
-    "phone": "+82 10-9798-0908",
     "url": "https://junwoojung0908.github.io",
     "summary": "Undergraduate researcher in neutral-atom quantum computing and analog quantum optimization, working at the theory–experiment interface of Rydberg-array processors. Primary work develops an approximation-ratio-resolved shots-to-solution framework with an excitation-matched random baseline, isolating genuine quantum structural exploitation from excitation-density effects in MIS optimization. Additional experience in deterministic error mitigation for Rydberg MIS and in quantum resource theories.",
     "location": {
@@ -149,42 +148,6 @@
       "date": "2022-02",
       "awarder": "Samsung Electronics (Korea Science Academy of KAIST)",
       "summary": "Energy Harvesting from Sloshing Motion using PZT Patch. 117 of 2,105 papers awarded."
-    }
-  ],
-  "publications": [
-    {
-      "name": "Beyond Energy: Hamming-Distance Dynamics in Rydberg Quantum Annealing",
-      "publisher": "In preparation",
-      "releaseDate": "2026-12",
-      "summary": "J. Jung and J. Ahn."
-    },
-    {
-      "name": "Decay versus dephasing in Rydberg analog optimization: the exchange rate depends on the readout",
-      "publisher": "arXiv preprint",
-      "releaseDate": "2026-08",
-      "url": "https://arxiv.org/abs/2608.29858",
-      "summary": "S. Kim, M. Kim, and J. Jung. arXiv:2608.29858"
-    },
-    {
-      "name": "Shots-to-Approximate-Solution Scaling in Neutral-Atom Quantum Optimization",
-      "publisher": "Physical Review Research (accepted)",
-      "releaseDate": "2026-08",
-      "url": "https://doi.org/10.1103/p5jl-s6tc",
-      "summary": "J. Jung and J. Ahn. Physical Review Research (accepted). DOI: 10.1103/p5jl-s6tc"
-    },
-    {
-      "name": "Quantum-Enhanced Deterministic Inference of k-Independent Set Instances on Neutral Atom Arrays",
-      "publisher": "arXiv preprint",
-      "releaseDate": "2026-02",
-      "url": "https://arxiv.org/abs/2602.05432",
-      "summary": "J. Park, J. Jung, and J. Ahn. arXiv:2602.05432"
-    },
-    {
-      "name": "Rydberg-atom graphs for quadratic unconstrained binary optimization problems",
-      "publisher": "Advanced Quantum Technologies, 2300398",
-      "releaseDate": "2024",
-      "url": "https://doi.org/10.1002/qute.202300398",
-      "summary": "A. Byun, J. Jung, K. Kim, M. Kim, S. Jeong, H. Jeong, and J. Ahn."
     }
   ],
   "skills": [

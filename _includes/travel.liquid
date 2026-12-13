@@ -6,6 +6,7 @@
 {%- assign trips = site.data.travel -%}
 {%- assign last_year = '' -%}
 <div class="trips">
+  <p class="trips-hint"><span class="hint-mouse">click</span><span class="hint-touch">tap</span> a place to see its photos</p>
   {%- for t in trips -%}
     {%- assign year = t.date | append: '' | slice: -4, 4 -%}
     {%- if year != last_year -%}

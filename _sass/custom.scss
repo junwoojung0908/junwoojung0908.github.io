@@ -116,8 +116,11 @@ h6,
 
 /* ── Navigation ───────────────────────────────────────────────────────────── */
 
+/* Solid, not the theme's 95% opacity: text scrolling under the bar (and
+   behind the open phone menu) showed through. */
 .navbar {
   border-bottom: 1px solid var(--global-divider-color);
+  opacity: 1;
 }
 
 /* Site name — "Junwoo" bold, "Jung" regular (the markup asks for "lighter") */
@@ -238,6 +241,15 @@ a:not(.nav-link):not(.navbar-brand):not(.btn):not(.badge) {
   line-height: 1.02;
   margin: 1.05rem 0 0;
 }
+/* the research line under the name */
+.masthead .tagline {
+  font-family: var(--font-display);
+  font-size: var(--fs-lead);
+  letter-spacing: -0.015em;
+  line-height: 1.35;
+  color: var(--global-text-color-light);
+  margin: 0.8rem 0 0;
+}
 
 .about-grid {
   display: grid;
@@ -289,9 +301,18 @@ a:not(.nav-link):not(.navbar-brand):not(.btn):not(.badge) {
 .about-side .contact a:hover {
   color: var(--global-theme-color);
 }
+/* same soft cobalt underline as links in the bio, so they read as links */
 .about-side .contact a b {
   color: var(--global-text-color);
   font-weight: var(--fw-regular);
+  border-bottom: 1px solid var(--accent-soft);
+  transition:
+    color 0.2s ease,
+    border-color 0.2s ease;
+}
+.about-side .contact a:hover b {
+  color: var(--global-theme-color);
+  border-color: var(--global-theme-color);
 }
 
 /* ── Publications & talks — ledger, hairlines, no boxes ───────────────────── */
@@ -574,6 +595,30 @@ a:not(.nav-link):not(.navbar-brand):not(.btn):not(.badge) {
   --trip-gap: 1rem;
   margin-top: 1.5rem;
 }
+/* the one hint that places open photos (no per-place marks) */
+.trips .trips-hint {
+  font-family: var(--font-mono);
+  font-size: var(--fs-label);
+  letter-spacing: 0.02em;
+  color: var(--global-text-color-light);
+  margin: 0 0 1.4rem;
+}
+.trips .trips-hint span {
+  font: inherit;
+  letter-spacing: inherit;
+  color: inherit;
+}
+.trips .hint-touch {
+  display: none;
+}
+@media (hover: none) {
+  .trips .hint-mouse {
+    display: none;
+  }
+  .trips .hint-touch {
+    display: inline;
+  }
+}
 .trips h2.trips-year {
   font-family: var(--font-mono);
   font-size: var(--fs-label);
@@ -745,13 +790,41 @@ footer.fixed-bottom .container {
 /* ── Responsive ───────────────────────────────────────────────────────────── */
 
 @media (max-width: 680px) {
+  /* Phones: name, then a small photo with the links beside it, then the
+     bio. The bio column dissolves so its parts can be reordered. */
   .about-grid {
     grid-template-columns: 1fr;
+    row-gap: 0;
     padding-top: 2rem;
   }
-  .about-side .side-photo,
+  .about-bio {
+    display: contents;
+  }
+  .about-bio > * {
+    order: 2;
+  }
+  .about-bio > .masthead {
+    order: 0;
+  }
+  .about-side {
+    order: 1;
+    display: grid;
+    grid-template-columns: 5.5rem minmax(0, 1fr);
+    column-gap: 1.25rem;
+    align-items: center;
+    margin-bottom: 2rem;
+  }
+  .about-side .side-photo {
+    width: 5.5rem;
+  }
   .about-side .side-cap {
     display: none;
+  }
+  .about-side .contact {
+    margin-top: 0;
+    padding-top: 0;
+    border-top: 0;
+    line-height: 2;
   }
   .gallery-row {
     grid-template-columns: 1fr;
