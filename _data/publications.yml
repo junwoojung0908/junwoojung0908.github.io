@@ -1,6 +1,7 @@
 # Single source for the publications list (publications page + home page).
 # authors: write "Junwoo Jung" for me; it is highlighted automatically.
-# status: shown instead of a link when there is no link yet (e.g. in preparation).
+# venue: the journal name, shown as the link. No journal yet → link_text (the arXiv number) is shown instead.
+# status: shown after the venue (accepted), or alone when there is no link yet (in preparation).
 # selected: true → also listed on the home page.
 
 - title: "Decay versus dephasing in Rydberg analog optimization: the exchange rate depends on the readout"
@@ -14,11 +15,10 @@
   year: 2026
   venue: Physical Review Research
   status: accepted
-  link_text: DOI
   link: https://doi.org/10.1103/p5jl-s6tc
   selected: true
 
-- title: Quantum-Enhanced Deterministic Inference of k-Independent Set Instances on Neutral Atom Arrays
+- title: Quantum-Enhanced Deterministic Inference of <span class="text-nowrap">k-Independent</span> Set Instances on Neutral Atom Arrays
   authors: J. Park, Junwoo Jung, and J. Ahn
   year: 2026
   link_text: arXiv:2602.05432
@@ -28,6 +28,5 @@
   authors: A. Byun, Junwoo Jung, K. Kim, M. Kim, S. Jeong, H. Jeong, and J. Ahn
   year: 2024
   venue: Advanced Quantum Technologies
-  link_text: DOI
   link: https://doi.org/10.1002/qute.202300398
   selected: true

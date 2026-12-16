@@ -317,26 +317,37 @@ a:not(.nav-link):not(.navbar-brand):not(.btn):not(.badge) {
 
 /* ── Publications & talks — ledger, hairlines, no boxes ───────────────────── */
 
+/* Year in a narrow left column, entries on the right, as on the cv page.
+   The hairline over a year is drawn by the year and its first entry together. */
 .talks {
-  margin-top: 1.5rem;
+  margin-top: 1.2rem;
+  display: grid;
+  grid-template-columns: 5.5rem minmax(0, 1fr);
 }
 .talks h2.year {
+  grid-column: 1;
   letter-spacing: 0.1em;
+  line-height: 1.8rem;
   color: var(--global-text-color-light);
-  border-bottom: 0;
-  margin: 1.4rem 0 0;
-  padding-top: 1.8rem;
+  margin: 0.4rem 0 0;
+  padding-top: 1.5rem;
   border-top: 1px solid var(--global-divider-color);
 }
-.talks h2.year:first-of-type {
-  margin-top: 0.6rem;
-  padding-top: 0.4rem;
-  border-top: 0;
-}
-
 .talk {
-  padding: 0.55rem 0 1.25rem;
+  grid-column: 2;
+  padding: 0 0 1.6rem;
   margin: 0;
+}
+.talks h2.year + .talk {
+  margin-top: 0.4rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--global-divider-color);
+}
+.talks h2.year:first-of-type,
+.talks h2.year:first-of-type + .talk {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
 }
 /* Paper and talk titles — same grotesk, lead size, regular weight: size and
    ink carry the hierarchy, bold stays with the section heads. */
@@ -348,6 +359,10 @@ a:not(.nav-link):not(.navbar-brand):not(.btn):not(.badge) {
   line-height: 1.35;
   color: var(--global-text-color);
   margin-bottom: 0.35rem;
+  text-wrap: balance;
+}
+.post .talk-title a {
+  border-bottom: 0 !important;
 }
 
 .talk-meta {
@@ -365,27 +380,14 @@ a:not(.nav-link):not(.navbar-brand):not(.btn):not(.badge) {
   letter-spacing: 0.02em;
   color: var(--global-text-color-light);
 }
-/* Publication metadata — a citation line, body size */
-.talks--pub .talk-venue {
-  font-size: var(--fs-body);
-  letter-spacing: -0.01em;
-  line-height: 1.5;
-}
-.talks--pub em {
-  font-style: normal;
-}
-.talks--pub .pub-status {
+/* Publications — authors on one line, venue (the link) on the next */
+.pub-authors,
+.pub-venue {
+  line-height: 1.6;
   color: var(--global-text-color-light);
 }
-.talk-venue a,
-.talk-venue .me {
+.pub-authors .me {
   color: var(--global-text-color);
-}
-.talk-venue .me {
-  font-weight: var(--fw-bold);
-}
-.talk-venue a:hover {
-  color: var(--global-theme-color);
 }
 
 /* Home page — selected publications under the bio */
@@ -417,7 +419,8 @@ a:not(.nav-link):not(.navbar-brand):not(.btn):not(.badge) {
   color: var(--global-theme-color);
 }
 .talks--selected {
-  margin-top: 0.6rem;
+  display: block;
+  margin-top: 1rem;
 }
 
 /* POSTER / ORAL — thin outline label */
@@ -834,6 +837,19 @@ footer.fixed-bottom .container {
   }
   .post-title {
     font-size: 2rem;
+  }
+  .talks {
+    display: block;
+  }
+  /* balanced lines break at the hyphens when the column is this narrow */
+  .talk-title {
+    text-wrap: wrap;
+  }
+  .talks h2.year + .talk,
+  .talks h2.year:first-of-type + .talk {
+    margin-top: 0;
+    padding-top: 0.3rem;
+    border-top: 0;
   }
   .cv-row {
     grid-template-columns: 1fr;

@@ -1,6 +1,8 @@
 {%- comment -%}
-  Publications list from _data/publications.yml.
-  include.selected=true → only entries marked selected, without year headings.
+  Publications list from _data/publications.yml: title, authors, venue, one
+  line each. The venue (or the arXiv number) is the link; so is the title.
+  include.selected=true → only entries marked selected, with the year after
+  the venue instead of in the year column.
 {%- endcomment -%}
 {%- assign pubs = site.data.publications -%}
 {%- if include.selected -%}
@@ -15,22 +17,29 @@
         <h2 class="year">{{ y }}</h2>
         {%- assign last_year = y -%}
       {%- endif -%}
-    {%- endunless %}
+    {%- endunless -%}
+    {%- assign where = p.venue | default: p.link_text %}
     <div class="talk">
-      <div class="talk-title">{{ p.title }}</div>
-      <div class="talk-meta">
-        <span class="talk-venue">
-          {{- p.authors | replace: 'Junwoo Jung', '<span class="me">Junwoo Jung</span>' -}}
-          {%- if p.venue %}
-            &mdash; <em>{{ p.venue }}</em>, {{ p.year -}}
+      <div class="talk-title">
+        {%- if p.link -%}
+          <a href="{{ p.link }}">{{ p.title }}</a>
+        {%- else -%}
+          {{ p.title }}
+        {%- endif -%}
+      </div>
+      <div class="pub-authors">{{ p.authors | replace: '. ', '.&nbsp;' | replace: 'Junwoo Jung', '<span class="me">Junwoo Jung</span>' }}</div>
+      <div class="pub-venue">
+        {%- if where -%}
+          {%- if p.link -%}
+            <a href="{{ p.link }}">{{ where }}</a>
+          {%- else -%}
+            {{ where }}
           {%- endif -%}
-          {%- if p.link %}
-            &mdash; <a href="{{ p.link }}">{{ p.link_text }}</a>
-          {%- endif -%}
-          {%- if p.status %}
-            &mdash; <span class="pub-status">{{ p.status }}</span>
-          {%- endif -%}
-        </span>
+          {%- if include.selected -%}, {{ p.year }}{%- endif -%}
+          {%- if p.status %} · {{ p.status }}{%- endif -%}
+        {%- else -%}
+          {{- p.status -}}
+        {%- endif -%}
       </div>
     </div>
   {%- endfor %}

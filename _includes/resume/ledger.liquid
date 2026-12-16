@@ -148,7 +148,7 @@
                     {{- e.title -}}
                   {%- endif %}
                 </div>
-                <div class="cv-org">{{ e.authors | replace: 'Junwoo Jung', '<span class="me">Junwoo Jung</span>' }}</div>
+                <div class="cv-org">{{ e.authors | replace: '. ', '.&nbsp;' | replace: 'Junwoo Jung', '<span class="me">Junwoo Jung</span>' }}</div>
                 <div class="cv-line cv-muted">
                   {%- if e.venue -%}
                     <em>{{ e.venue }}</em>
