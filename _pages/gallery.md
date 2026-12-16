@@ -64,7 +64,7 @@ nav_order: 4
     </div>
     <div class="gallery-item">
       <img src="/assets/img/gallery/QCL.jpg" alt="QCL Group Photo" loading="lazy">
-      <p class="gallery-caption">Quantum Computing Lab · KAIST, 2023</p>
+      <p class="gallery-caption">Rydberg Quantum Computing Lab · KAIST, 2023</p>
     </div>
   </div>
 

@@ -62,7 +62,8 @@
   ],
   "work": [
     {
-      "name": "Quantum Computing Lab (Prof. Jaewook Ahn), KAIST",
+      "name": "Rydberg Quantum Computing Lab (Prof. Jaewook Ahn), KAIST",
+      "url": "https://qcl.kaist.ac.kr",
       "position": "Research Intern",
       "location": "Daejeon, Korea",
       "startDate": "2025-09",
@@ -75,7 +76,8 @@
       ]
     },
     {
-      "name": "Condensed Matter Theory Group (Prof. Gil Young Cho), KAIST",
+      "name": "Prof. Gil Young Cho's Group, KAIST",
+      "url": "https://sites.google.com/site/gilyoungchogroup/home",
       "position": "Research Intern",
       "location": "Daejeon, Korea",
       "startDate": "2025-01",
@@ -86,6 +88,7 @@
     },
     {
       "name": "The inQlings (Prof. Nelly Ng), NTU Singapore",
+      "url": "https://www.nellyng.com",
       "position": "Visiting Research Intern",
       "location": "Singapore",
       "startDate": "2024-08",
@@ -96,7 +99,8 @@
       ]
     },
     {
-      "name": "Quantum Matter Lab (Prof. Jae-yoon Choi), KAIST",
+      "name": "Ultracold Atom Lab (Prof. Jae-yoon Choi), KAIST",
+      "url": "https://sites.google.com/view/jylab",
       "position": "Research Intern",
       "location": "Daejeon, Korea",
       "startDate": "2023-09",
@@ -104,7 +108,8 @@
       "highlights": ["Built Python lab-monitoring and data-analysis utilities and ran Python-based simulations supporting the group's experiments."]
     },
     {
-      "name": "Quantum Computing Lab (Prof. Jaewook Ahn), KAIST",
+      "name": "Rydberg Quantum Computing Lab (Prof. Jaewook Ahn), KAIST",
+      "url": "https://qcl.kaist.ac.kr",
       "position": "Research Intern",
       "location": "Daejeon, Korea",
       "startDate": "2023-06",

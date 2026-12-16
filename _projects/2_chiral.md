@@ -1,7 +1,7 @@
 ---
 layout: page
 title: Chiral Central Charge under Entanglement Area Law Deviations
-description: "Condensed Matter Theory Group · Prof. Gil Young Cho · KAIST · Jan–Aug 2025"
+description: "Prof. Gil Young Cho's Group · KAIST · Jan–Aug 2025"
 importance: 2
 category: work
 ---

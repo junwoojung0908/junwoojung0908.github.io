@@ -16,14 +16,14 @@
   type: time_table
   contents:
     - title: Research Intern
-      institution: Quantum Computing Lab (Prof. Jaewook Ahn), KAIST
+      institution: Rydberg Quantum Computing Lab (Prof. Jaewook Ahn), KAIST
       year: Sep 2025 – present
       description:
         - "Hands-on: servo/PID frequency locking of 780 nm and 820 nm lasers, free-space alignment, fiber coupling"
         - Deterministic error mitigation for Rydberg MIS experiments
         - TTS(r) scaling for analog optimization on QuEra Aquila
     - title: Research Intern
-      institution: Condensed Matter Theory Group (Prof. Gil Young Cho), KAIST
+      institution: Prof. Gil Young Cho's Group, KAIST
       year: Jan 2025 – Aug 2025
       description:
         - Subleading corrections to entanglement area laws and chiral central charge extraction
@@ -38,12 +38,12 @@
       description:
         - Entanglement theory and catalytic transformations under LOCC-style constraints
     - title: Research Intern
-      institution: Quantum Matter Lab (Prof. Jae-yoon Choi), KAIST
+      institution: Ultracold Atom Lab (Prof. Jae-yoon Choi), KAIST
       year: Sep 2023 – Feb 2024
       description:
         - Lab monitoring/analysis utilities and Python-based simulations
     - title: Research Intern
-      institution: Quantum Computing Lab (Prof. Jaewook Ahn), KAIST
+      institution: Rydberg Quantum Computing Lab (Prof. Jaewook Ahn), KAIST
       year: Jun 2023 – Sep 2023
       description:
         - Graph-construction method for encoding QUBO problems into Rydberg-atom graphs
@@ -71,7 +71,7 @@
 - title: Talks & Presentations
   type: time_table
   contents:
-    - title: Deterministically Error-Mitigated Performance in Rydberg Quantum Computing for Maximum Independent Set
+    - title: Quantum-Enhanced Deterministic Inference of k-Independent Set Instances on Neutral Atom Arrays
       institution: 2026 QISK Conference, Seoul, South Korea
       year: Feb 2026
       description:

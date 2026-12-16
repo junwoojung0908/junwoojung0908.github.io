@@ -102,9 +102,15 @@
                 {%- endif -%}
 
               {%- when 'work' -%}
+                {%- comment -%} the link covers the group name only: up to " (Prof. …)" or ", KAIST" {%- endcomment -%}
+                {%- assign group = e.name | split: ' (' | first | split: ', ' | first -%}
                 <div class="cv-title">{{ e.position }}</div>
                 <div class="cv-org">
-                  {{ e.name -}}
+                  {% if e.url -%}
+                    <a href="{{ e.url }}" target="_blank" rel="noopener noreferrer">{{ group }}</a>{{ e.name | remove_first: group -}}
+                  {%- else -%}
+                    {{- e.name -}}
+                  {%- endif -%}
                   {%- if e.location -%}
                     <span class="cv-sep"> · </span>{{ e.location -}}
                   {%- endif %}
