@@ -3,12 +3,12 @@
  * Direction: Swiss modern — one grotesk (Helvetica), flush-left, asymmetric
  * grid, hairlines instead of boxes, ink + one cobalt accent used sparingly.
  *
- * Type system (html = 17px):
- *   label    0.8rem   micro-labels, nav, dates, captions
- *   body     1rem     running text, metadata
- *   lead     1.25rem  section heads, paper/talk titles
- *   title    2.4rem   page titles
- *   display  3.1rem   home headline
+ * Type system (html = 16px): one ratio, 1.25, and one job per size
+ *   label    0.8rem   dates, nav, captions, badges
+ *   body     1rem     all content: text, entry titles (bold), their details
+ *   lead     1.25rem  section heads, the line under the name
+ *   title    1.95rem  page titles (the name on phones)
+ *   display  2.44rem  the name on the home page
  * Weights: regular (400) and bold (700) only.
  ******************************************************************************/
 
@@ -23,8 +23,8 @@
   --fs-label: 0.8rem;
   --fs-body: 1rem;
   --fs-lead: 1.25rem;
-  --fs-title: 2.4rem;
-  --fs-display: 3.1rem;
+  --fs-title: 1.95rem;
+  --fs-display: 2.44rem;
   /* kept for any template that still refers to it */
   --font-size-label: var(--fs-label);
 
@@ -55,12 +55,13 @@ html[data-theme="dark"] {
   --global-divider-color: #232a34;
   --global-card-bg-color: #0f1216;
   --accent-soft: #2c3a63;
+  --ink-mid: #c0c6cf; /* a little past halfway from the grey to the text */
 }
 
 /* ── Typography ───────────────────────────────────────────────────────────── */
 
 html {
-  font-size: 17px;
+  font-size: 16px;
 }
 
 body {
@@ -327,7 +328,7 @@ a:not(.nav-link):not(.navbar-brand):not(.btn):not(.badge) {
 .talks h2.year {
   grid-column: 1;
   letter-spacing: 0.1em;
-  line-height: 1.8rem;
+  line-height: 1.45rem;
   color: var(--global-text-color-light);
   margin: 0.4rem 0 0;
   padding-top: 1.5rem;
@@ -349,16 +350,13 @@ a:not(.nav-link):not(.navbar-brand):not(.btn):not(.badge) {
   padding-top: 0;
   border-top: 0;
 }
-/* Paper and talk titles — same grotesk, lead size, regular weight: size and
-   ink carry the hierarchy, bold stays with the section heads. */
+/* Paper and talk titles — body size in bold, the same as entries on the cv
+   page; the lines under them are body size in grey. */
 .talk-title {
-  font-family: var(--font-display);
-  font-size: var(--fs-lead);
-  font-weight: var(--fw-regular);
-  letter-spacing: -0.015em;
-  line-height: 1.35;
+  font-weight: var(--fw-bold);
+  line-height: 1.45;
   color: var(--global-text-color);
-  margin-bottom: 0.35rem;
+  margin-bottom: 0.1rem;
   text-wrap: balance;
 }
 .post .talk-title a {
@@ -373,14 +371,9 @@ a:not(.nav-link):not(.navbar-brand):not(.btn):not(.badge) {
   flex-wrap: wrap;
   margin: 0;
 }
-/* Talk metadata — labels */
-.talk-venue {
-  font-family: var(--font-mono);
-  font-size: var(--fs-label);
-  letter-spacing: 0.02em;
-  color: var(--global-text-color-light);
-}
-/* Publications — authors on one line, venue (the link) on the next */
+/* Lines under a title. Papers: authors, then the venue (the link). */
+.talk-venue,
+.talk-award,
 .pub-authors,
 .pub-venue {
   line-height: 1.6;
@@ -388,6 +381,11 @@ a:not(.nav-link):not(.navbar-brand):not(.btn):not(.badge) {
 }
 .pub-authors .me {
   color: var(--global-text-color);
+}
+/* Full white stood out too much under a title on the dark background */
+html[data-theme="dark"] .pub-authors .me,
+html[data-theme="dark"] .post .pub-venue a[href]:not(:hover) {
+  color: var(--ink-mid);
 }
 
 /* Home page — selected publications under the bio */
@@ -438,12 +436,8 @@ a:not(.nav-link):not(.navbar-brand):not(.btn):not(.badge) {
   padding: 0.05rem 0.45rem;
 }
 
-/* Award — cobalt label */
+/* Award — cobalt */
 .talk-award {
-  font-family: var(--font-mono);
-  font-size: var(--fs-label);
-  letter-spacing: 0.03em;
-  font-weight: var(--fw-regular);
   color: var(--global-theme-color);
 }
 
@@ -503,7 +497,7 @@ a:not(.nav-link):not(.navbar-brand):not(.btn):not(.badge) {
   margin-top: 0.5rem;
   font-family: var(--font-mono);
   font-size: var(--fs-label);
-  letter-spacing: 0.01em;
+  letter-spacing: 0.02em;
   color: var(--global-text-color-light);
   line-height: 1.5;
 }
@@ -551,7 +545,7 @@ a:not(.nav-link):not(.navbar-brand):not(.btn):not(.badge) {
   border-top: 1px solid var(--global-divider-color);
 }
 .cv-date {
-  letter-spacing: 0.04em;
+  letter-spacing: 0.02em;
   color: var(--global-text-color-light);
   padding-top: 0.2rem;
   font-variant-numeric: tabular-nums;
@@ -652,17 +646,17 @@ a:not(.nav-link):not(.navbar-brand):not(.btn):not(.badge) {
 .trips .trip-month {
   font-family: var(--font-mono);
   font-size: var(--fs-label);
+  letter-spacing: 0.02em;
   color: var(--global-text-color-light);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
 .trips .trip-place {
-  font-size: var(--fs-lead);
-  letter-spacing: -0.015em;
-  line-height: 1.35;
+  line-height: 1.45;
 }
 .trips .trip-note {
   font-size: var(--fs-label);
+  letter-spacing: 0.02em;
   color: var(--global-text-color-light);
   text-align: right;
 }
@@ -751,7 +745,6 @@ a:not(.nav-link):not(.navbar-brand):not(.btn):not(.badge) {
     flex-wrap: wrap;
     column-gap: 0.9em;
     row-gap: 0.1em;
-    font-size: 1.1rem;
   }
   .trips .trip-place .sep {
     display: none;
@@ -834,9 +827,6 @@ footer.fixed-bottom .container {
   }
   .masthead .headline {
     font-size: var(--fs-title);
-  }
-  .post-title {
-    font-size: 2rem;
   }
   .talks {
     display: block;
