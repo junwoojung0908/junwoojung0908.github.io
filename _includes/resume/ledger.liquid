@@ -68,11 +68,14 @@
         {%- endif %}
         <div class="cv-row">
           <div class="cv-date">
-            {%- if key == 'interests' or key == 'skills' -%}{{ e.name }}{%- else -%}{{ date }}{%- endif -%}
+            {%- if key == 'skills' -%}{{ e.name }}{%- else -%}{{ date }}{%- endif -%}
           </div>
           <div class="cv-body">
             {%- case key -%}
-              {%- when 'interests', 'skills' -%}
+              {%- when 'interests' -%}
+                <div class="cv-line">{{ e.name }}</div>
+
+              {%- when 'skills' -%}
                 <div class="cv-line">{{ e.keywords | join: '<span class="cv-sep"> · </span>' }}</div>
 
               {%- when 'education' -%}

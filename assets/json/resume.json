@@ -17,16 +17,7 @@
   },
   "interests": [
     {
-      "name": "Controllable quantum many-body systems",
-      "keywords": ["Rydberg-atom arrays", "Dynamics under engineered interactions", "Noise and decoherence in real devices"]
-    },
-    {
-      "name": "Theory–experiment interface",
-      "keywords": ["Experiment-motivated theory, checked against hardware data"]
-    },
-    {
-      "name": "Quantum information theory",
-      "keywords": ["Quantum resource theories (thermodynamics, asymmetry)"]
+      "name": "Controllable quantum many-body systems"
     }
   ],
   "education": [
