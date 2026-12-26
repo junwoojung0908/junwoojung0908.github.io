@@ -8,6 +8,7 @@
 \usepackage{xcolor}
 \usepackage[hidelinks]{hyperref}
 \usepackage{microtype}
+\usepackage{needspace}
 
 \definecolor{linkblue}{RGB}{0,0,160}
 \newcommand{\link}[2]{\href{#1}{\textcolor{linkblue}{#2}}}
@@ -23,8 +24,9 @@
 
 \setlist[itemize]{leftmargin=1.1em,labelsep=0.45em,itemsep=0.05em,topsep=0.15em,parsep=0pt,label=\textbullet}
 
-% \entry{Title}{Dates}{Organization}{Location}
+% \entry{Title}{Dates}{Organization}{Location}; moves to the next page rather than splitting
 \newcommand{\entry}[4]{%
+  \needspace{3.5\baselineskip}%
   \textbf{#1}\hfill\textbf{#2}\\
   \textit{#3}\hfill\textit{#4}\par}
 \newcommand{\entrygap}{\vspace{0.55em}}
@@ -57,8 +59,17 @@ Controllable quantum many-body systems (Rydberg-atom arrays); experiment-motivat
 \entrygap
 \entry{Korea Science Academy of KAIST (KSA)}{Mar 2020 -- Feb 2023}{High School Diploma}{Busan, Korea}
 \begin{itemize}
-  \item Research Award (top 10\% of graduating class).
+  \item Graduation Research Award (top 10\% of graduating class).
   \item R\&E Excellence Award in Physics (one of two physics teams awarded).
+\end{itemize}
+
+\section{Publications \& Preprints}
+\begin{itemize}
+  \item \textbf{J.~Jung} and J.~Ahn. \textit{Hamming-Distance Dynamics in Rydberg Quantum Annealing}. In preparation. \yr{2026}
+  \item S.~Kim, M.~Kim, and \textbf{J.~Jung} (corresponding author). \textit{Decay versus dephasing in Rydberg analog optimization: the exchange rate depends on the readout}. \textbf{arXiv:2608.29858} \link{https://arxiv.org/abs/2608.29858}{[link]}. \yr{2026}
+  \item \textbf{J.~Jung} and J.~Ahn. \textit{Shots-to-Approximate-Solution Scaling in Neutral-Atom Quantum Optimization}. \textbf{Physical Review Research} (accepted). \link{https://doi.org/10.1103/p5jl-s6tc}{[DOI]}. \yr{2026}
+  \item J.~Park, \textbf{J.~Jung}, and J.~Ahn. \textit{Quantum-Enhanced Deterministic Inference of k-Independent Set Instances on Neutral Atom Arrays}. \textbf{arXiv:2602.05432} \link{https://arxiv.org/abs/2602.05432}{[link]}. \yr{2026}
+  \item A.~Byun, \textbf{J.~Jung}, K.~Kim, M.~Kim, S.~Jeong, H.~Jeong, and J.~Ahn. \textit{Rydberg-atom graphs for quadratic unconstrained binary optimization problems}. \textbf{Advanced Quantum Technologies}, 2300398. \link{https://doi.org/10.1002/qute.202300398}{[DOI]}. \yr{2024}
 \end{itemize}
 
 \section{Research Experience}
@@ -93,14 +104,6 @@ Controllable quantum many-body systems (Rydberg-atom arrays); experiment-motivat
 \entry{Research Intern}{Jun 2023 -- Sep 2023}{\link{https://qcl.kaist.ac.kr}{Rydberg Quantum Computing Lab} (Prof.\ Jaewook Ahn)}{KAIST}
 \begin{itemize}
   \item Developed the \textbf{graph-construction method} for encoding \textbf{QUBO} problems into Rydberg-atom graphs (\textit{Adv.\ Quantum Technol.}, 2024).
-\end{itemize}
-
-\section{Publications \& Preprints}
-\begin{itemize}
-  \item S.~Kim, M.~Kim, and \textbf{J.~Jung} (corresponding author). \textit{Decay versus dephasing in Rydberg analog optimization: the exchange rate depends on the readout}. \textbf{arXiv:2608.29858} \link{https://arxiv.org/abs/2608.29858}{[link]}. \yr{2026}
-  \item \textbf{J.~Jung} and J.~Ahn. \textit{Shots-to-Approximate-Solution Scaling in Neutral-Atom Quantum Optimization}. \textbf{Physical Review Research} (accepted). \link{https://doi.org/10.1103/p5jl-s6tc}{[DOI]}. \yr{2026}
-  \item J.~Park, \textbf{J.~Jung}, and J.~Ahn. \textit{Quantum-Enhanced Deterministic Inference of k-Independent Set Instances on Neutral Atom Arrays}. \textbf{arXiv:2602.05432} \link{https://arxiv.org/abs/2602.05432}{[link]}. \yr{2026}
-  \item A.~Byun, \textbf{J.~Jung}, K.~Kim, M.~Kim, S.~Jeong, H.~Jeong, and J.~Ahn. \textit{Rydberg-atom graphs for quadratic unconstrained binary optimization problems}. \textbf{Advanced Quantum Technologies}, 2300398. \link{https://doi.org/10.1002/qute.202300398}{[DOI]}. \yr{2024}
 \end{itemize}
 
 \section{Talks \& Presentations}

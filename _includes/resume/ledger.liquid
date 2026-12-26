@@ -4,7 +4,7 @@
   publications page. Section order is fixed here, not by resume.json.
 {%- endcomment -%}
 {%- assign r = site.data.resume -%}
-{%- assign order = 'interests,education,work,publications,awards,volunteer,skills,languages' | split: ',' -%}
+{%- assign order = 'interests,education,publications,work,awards,volunteer,skills,languages' | split: ',' -%}
 
 {%- for key in order -%}
   {%- assign items = r[key] -%}

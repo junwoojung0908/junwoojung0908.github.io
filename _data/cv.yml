@@ -12,6 +12,30 @@
       institution: Korea Science Academy of KAIST (KSA)
       year: 2020 – 2023
 
+- title: Publications
+  type: time_table
+  contents:
+    - title: Hamming-Distance Dynamics in Rydberg Quantum Annealing
+      year: 2026
+      description:
+        - J. Jung and J. Ahn. In preparation.
+    - title: "Decay versus dephasing in Rydberg analog optimization&#58; the exchange rate depends on the readout"
+      year: 2026
+      description:
+        - S. Kim, M. Kim, and J. Jung. <a href='https://arxiv.org/abs/2608.29858' target='_blank'>arXiv&#58;2608.29858</a>
+    - title: Shots-to-Approximate-Solution Scaling in Neutral-Atom Quantum Optimization
+      year: 2026
+      description:
+        - J. Jung and J. Ahn. Physical Review Research (accepted). <a href='https://doi.org/10.1103/p5jl-s6tc' target='_blank'>DOI</a>
+    - title: Quantum-Enhanced Deterministic Inference of k-Independent Set Instances on Neutral Atom Arrays
+      year: 2026
+      description:
+        - J. Park, J. Jung, and J. Ahn. <a href='https://arxiv.org/abs/2602.05432' target='_blank'>arXiv&#58;2602.05432</a>
+    - title: Rydberg-atom graphs for quadratic unconstrained binary optimization problems
+      year: 2024
+      description:
+        - A. Byun, J. Jung, K. Kim, M. Kim, S. Jeong, H. Jeong, and J. Ahn. <a href='https://doi.org/10.1002/qute.202300398' target='_blank'>Advanced Quantum Technologies</a>
+
 - title: Research Experience
   type: time_table
   contents:
@@ -47,26 +71,6 @@
       year: Jun 2023 – Sep 2023
       description:
         - Graph-construction method for encoding QUBO problems into Rydberg-atom graphs
-
-- title: Publications
-  type: time_table
-  contents:
-    - title: "Decay versus dephasing in Rydberg analog optimization&#58; the exchange rate depends on the readout"
-      year: 2026
-      description:
-        - S. Kim, M. Kim, and J. Jung. <a href='https://arxiv.org/abs/2608.29858' target='_blank'>arXiv&#58;2608.29858</a>
-    - title: Shots-to-Approximate-Solution Scaling in Neutral-Atom Quantum Optimization
-      year: 2026
-      description:
-        - J. Jung and J. Ahn. Physical Review Research (accepted). <a href='https://doi.org/10.1103/p5jl-s6tc' target='_blank'>DOI</a>
-    - title: Quantum-Enhanced Deterministic Inference of k-Independent Set Instances on Neutral Atom Arrays
-      year: 2026
-      description:
-        - J. Park, J. Jung, and J. Ahn. <a href='https://arxiv.org/abs/2602.05432' target='_blank'>arXiv&#58;2602.05432</a>
-    - title: Rydberg-atom graphs for quadratic unconstrained binary optimization problems
-      year: 2024
-      description:
-        - A. Byun, J. Jung, K. Kim, M. Kim, S. Jeong, H. Jeong, and J. Ahn. <a href='https://doi.org/10.1002/qute.202300398' target='_blank'>Advanced Quantum Technologies</a>
 
 - title: Talks & Presentations
   type: time_table
