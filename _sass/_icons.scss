@@ -1,0 +1,31 @@
+// The three theme-button icons, cut out of Tabler Icons 3.0.1 (MIT,
+// https://github.com/tabler/tabler-icons). The full icon font is over 700 KB.
+// To add an icon, rebuild assets/fonts/theme-toggle.woff2 with its code.
+@font-face {
+  font-family: "theme-toggle";
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+  src: url("../fonts/theme-toggle.woff2") format("woff2");
+}
+
+.ti {
+  font-family: "theme-toggle" !important;
+  speak: none;
+  font-style: normal;
+  font-weight: normal;
+  font-variant: normal;
+  text-transform: none;
+  line-height: 1;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+.ti-sun-moon:before {
+  content: "\f4a3";
+}
+.ti-moon-filled:before {
+  content: "\f684";
+}
+.ti-sun-filled:before {
+  content: "\f6a9";
+}

@@ -36,7 +36,7 @@ nav_order: 2
       <span class="talk-venue">CAMPUS Asia Program, Institute of Science Tokyo · Tokyo, Japan · 2026.01</span>
     </div>
     <div class="talk-photo">
-      <img src="/assets/img/talk_tokyo.jpg" alt="Talk at Institute of Science Tokyo" />
+      <img src="/assets/img/talk_tokyo.jpg" alt="Talk at Institute of Science Tokyo" loading="lazy" />
     </div>
   </div>
 
@@ -50,7 +50,7 @@ nav_order: 2
       <span class="talk-award">★ Second Place Presentation Award</span>
     </div>
     <div class="talk-photo">
-      <img src="/assets/img/talk_kaist.jpg" alt="Talk at KAIST" />
+      <img src="/assets/img/talk_kaist.jpg" alt="Talk at KAIST" loading="lazy" />
     </div>
   </div>
 

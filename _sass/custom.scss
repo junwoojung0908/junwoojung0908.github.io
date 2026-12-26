@@ -269,6 +269,7 @@ a:not(.nav-link):not(.navbar-brand):not(.btn):not(.badge) {
 .about-side .side-photo {
   width: 100%;
   height: auto;
+  aspect-ratio: auto 660 / 1067; /* holds its place while the photo loads */
   border: 1px solid var(--global-divider-color);
   border-radius: 2px;
   display: block;
