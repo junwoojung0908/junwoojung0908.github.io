@@ -17,10 +17,17 @@
   },
   "interests": [
     {
-      "name": "Controllable quantum many-body systems"
+      "name": "Quantum many-body dynamics, Rydberg-atom arrays, quantum simulation and optimization"
     }
   ],
   "education": [
+    {
+      "institution": "Korea Advanced Institute of Science and Technology (KAIST)",
+      "area": "Physics",
+      "studyType": "Integrated M.S.–Ph.D. in Physics (incoming)",
+      "location": "Daejeon, Korea",
+      "date": "2027-03"
+    },
     {
       "institution": "Korea Advanced Institute of Science and Technology (KAIST)",
       "area": "Physics",
@@ -63,7 +70,7 @@
         "Hands-on lab work on the Rydberg-atom experiment: operated and tuned servo/PID frequency locks for 780 nm and 820 nm lasers (adjusting laser current and voltage to acquire and hold lock), free-space beam alignment, and fiber coupling.",
         "Developed an approximation-ratio-resolved shots-to-solution framework, STS(r); on QuEra Aquila (King's-lattice MIS, N = 30–125), annealing consistently beat an excitation-matched random baseline (Physical Review Research, accepted).",
         "Developed a deterministic error-mitigation (DEM) protocol using a binomial Hamming-shell noise model; on Pasqal Fresnel data, identified a quantum–classical crossover near N ≈ 13.",
-        "Studying Hamming-distance dynamics of Rydberg annealing (manuscript in preparation)."
+        "Showed that the blockade biases Rydberg annealing toward states closer to the ordered ground state among states of equal energy; tested on QuEra Aquila with up to 225 atoms (manuscript in preparation)."
       ]
     },
     {

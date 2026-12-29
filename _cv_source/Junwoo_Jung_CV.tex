@@ -2,7 +2,7 @@
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
 \usepackage{mathptmx}
-\usepackage[left=0.8in,right=0.8in,top=0.7in,bottom=0.75in]{geometry}
+\usepackage[left=0.8in,right=0.8in,top=0.5in,bottom=0.65in,footskip=0.32in]{geometry}
 \usepackage{titlesec}
 \usepackage{enumitem}
 \usepackage{xcolor}
@@ -20,7 +20,7 @@
 
 % Section titles: small caps with a full-width rule
 \titleformat{\section}{\large\scshape\bfseries\raggedright}{}{0em}{}[\vspace{-0.55em}\rule{\textwidth}{0.5pt}]
-\titlespacing*{\section}{0pt}{1.05em}{0.45em}
+\titlespacing*{\section}{0pt}{0.9em}{0.4em}
 
 \setlist[itemize]{leftmargin=1.1em,labelsep=0.45em,itemsep=0.05em,topsep=0.15em,parsep=0pt,label=\textbullet}
 
@@ -52,12 +52,13 @@
 \rule{\textwidth}{0.5pt}
 
 \section{Research Interests}
-Controllable quantum many-body systems
+Quantum many-body dynamics, Rydberg-atom arrays, quantum simulation and optimization
 
 \section{Education}
+\entry{Korea Advanced Institute of Science and Technology (KAIST)}{Mar 2027}{Integrated M.S.--Ph.D.\ in Physics (incoming)}{Daejeon, Korea}
+\entrygap
 \entry{Korea Advanced Institute of Science and Technology (KAIST)}{Mar 2023 -- Feb 2027 (expected)}{B.S. in Physics}{Daejeon, Korea}
 \begin{itemize}
-  \item GPA: 3.68 / 4.30
   \item Thesis: \link{https://junwoojung0908.github.io/assets/pdf/Junwoo_Jung_BSc_Thesis_KAIST_2026.pdf}{\textit{Combinatorial Optimization on Neutral Atom Arrays: Problem Encoding, Noise Mitigation, and Approximate-Solution Performance Evaluation}} (Advisor: Prof.\ Jaewook Ahn)
 \end{itemize}
 \entrygap
@@ -87,7 +88,7 @@ Controllable quantum many-body systems
   \item \textbf{Hands-on experimental work} on the Rydberg-atom setup: operated and tuned \textbf{servo/PID frequency locks} for 780\,nm and 820\,nm lasers (adjusting current and voltage), \textbf{free-space beam alignment}, and \textbf{fiber coupling}.
   \item Developed an approximation-ratio-resolved \textbf{shots-to-solution framework, STS($r$)}; on \textbf{QuEra Aquila} (King's-lattice MIS, $N = 30$--$125$), annealing consistently beat an excitation-matched random baseline.
   \item Developed a \textbf{Deterministic Error Mitigation (DEM)} protocol using a binomial Hamming-shell noise model; on \textbf{Pasqal Fresnel} data, identified a quantum--classical crossover near $N \approx 13$.
-  \item Studying \textbf{Hamming-distance dynamics} of Rydberg annealing (manuscript in preparation).
+  \item Showed that the \textbf{blockade biases Rydberg annealing} toward states closer to the ordered ground state among states of equal energy; tested on \textbf{QuEra Aquila} with up to 225 atoms (manuscript in preparation).
 \end{itemize}
 \entrygap
 \entry{Research Intern}{Jan 2025 -- Aug 2025}{\link{https://sites.google.com/site/gilyoungchogroup/home}{Prof.\ Gil Young Cho's Group}}{KAIST}
